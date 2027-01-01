@@ -1,28 +1,29 @@
-"use client";
-import { motion } from "framer-motion";
-import { reveal } from "@/lib/motion";
+import Words from "@/components/ui/Words";
+import { clsx } from "clsx";
 
 interface SectionHeadingProps {
   title: string;
   subtitle?: string;
+  /** "light" is for the off-white blocks, where the text is dark. */
+  tone?: "dark" | "light";
 }
 
-export default function SectionHeading({ title, subtitle }: SectionHeadingProps) {
+export default function SectionHeading({ title, subtitle, tone = "dark" }: SectionHeadingProps) {
   return (
-    <div className="mb-10">
-      <motion.h2
-        {...reveal(0, 20)}
-        className="font-display text-3xl font-semibold leading-tight text-champagne sm:text-4xl"
+    <div data-reveal className="mb-12">
+      <h2
+        data-title
+        className={clsx(
+          "text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]",
+          tone === "light" ? "text-espresso" : "text-champagne"
+        )}
       >
-        {title}
-      </motion.h2>
+        <Words text={title} />
+      </h2>
       {subtitle && (
-        <motion.p
-          {...reveal(0.1, 16)}
-          className="mt-4 max-w-2xl text-lg leading-relaxed text-sand"
-        >
+        <p className={clsx("mt-5 max-w-[55ch] text-lg leading-relaxed", tone === "light" ? "text-mocha" : "text-sand")}>
           {subtitle}
-        </motion.p>
+        </p>
       )}
     </div>
   );

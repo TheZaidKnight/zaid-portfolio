@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, RefreshCw } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
-import { EASE, reveal } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 
 interface Message {
   id: string;
@@ -171,19 +171,15 @@ export default function Chat() {
   const waiting = isTyping && messages.at(-1)?.role === "user";
 
   return (
-    <section id="chat" className="relative overflow-hidden py-20 lg:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto h-[46rem] max-w-5xl bg-[radial-gradient(closest-side,rgba(200,121,44,0.16),transparent)]"
-      />
-      <div className="relative mx-auto max-w-6xl gap-x-16 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_2fr]">
+    <section id="chat" className="relative overflow-hidden bg-mocha py-24 lg:py-32">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <SectionHeading
           title="Ask the AI assistant"
           subtitle="Ask about my skills, projects or availability. It answers only from what’s on this site."
         />
 
-        <motion.div
-          {...reveal()}
+        <div
+          data-reveal
           className="gold-edge overflow-hidden rounded-lg border border-mocha bg-espresso-raised"
         >
           {/* Chat Header */}
@@ -332,7 +328,7 @@ export default function Chat() {
               AI can make mistakes. Please confirm important details with Zaid.
             </p>
           </form>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

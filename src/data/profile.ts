@@ -1,8 +1,10 @@
 export interface Focus {
-  id: "frontend" | "backend" | "cloud" | "testing";
+  id: "ai" | "frontend" | "backend" | "data" | "cloud";
   title: string;
   description: string;
   skills: string[];
+  /** The ones to show first in bold. Each must also be in `skills`. */
+  strongest: string[];
 }
 
 export interface Social {
@@ -18,6 +20,8 @@ export interface ExperienceEntry {
   location: string;
   period: string;
   highlights: string[];
+  /** The company's website. */
+  url?: string;
 }
 
 export interface EducationEntry {
@@ -48,42 +52,50 @@ export const proof = {
 export const profile = {
   name: "Zaid Masood",
   handle: "TheZaidKnight",
-  roles: ["Full-Stack & Software Engineer", "QA Automation", "AI Integration"],
+  roles: ["Full-Stack & AI Engineer", "QA Automation"],
   /** One plain sentence for visitors who don't write code. */
   pitch:
-    "I build web apps end to end, from Next.js front ends to FastAPI and PostgreSQL back ends, and test them with Playwright and Jest.",
+    "I build web apps with AI features, from Next.js front ends to FastAPI and PostgreSQL back ends, and test them with Playwright and Jest.",
   coreStack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Supabase", "AWS", "Docker", "Playwright", "Jest"],
   availability: "Available for opportunities",
-  bio: "Full-stack and software engineer who builds web apps with Next.js, TypeScript, Node.js and FastAPI on PostgreSQL, tests them with Playwright and Jest, and adds AI features with LangGraph and RAG.",
+  bio: "Full-stack and AI engineer who builds web apps with Next.js, TypeScript, Node.js and FastAPI on PostgreSQL, tests them with Playwright and Jest, and adds AI features with LangGraph and RAG.",
 };
 
 export const focuses: Focus[] = [
   {
+    id: "ai",
+    title: "AI & ML",
+    description: "Agents and retrieval over real documents.",
+    skills: ["RAG", "LangGraph", "LangChain", "OpenAI", "TensorFlow"],
+    strongest: ["RAG", "LangGraph"],
+  },
+  {
     id: "frontend",
-    title: "Frontend & Full-Stack",
-    description: "Responsive, typed interfaces, connected to the API and database behind them.",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux", "MERN Stack"],
+    title: "Frontend",
+    description: "Responsive, typed interfaces.",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux"],
+    strongest: ["Next.js", "TypeScript"],
   },
   {
     id: "backend",
-    title: "Backend & AI/RAG",
-    description: "REST and async APIs, relational and vector databases, and features built on language models.",
-    skills: [
-      "FastAPI", "Node.js", "Express", "Python", "PostgreSQL", "Supabase", "MongoDB",
-      "LangGraph", "LangChain", "RAG", "OpenAI", "Qdrant", "ChromaDB",
-    ],
+    title: "Backend",
+    description: "REST and async APIs.",
+    skills: ["FastAPI", "Node.js", "Express", "Python", "MERN Stack"],
+    strongest: ["FastAPI", "Node.js"],
+  },
+  {
+    id: "data",
+    title: "Data",
+    description: "Relational and vector stores.",
+    skills: ["PostgreSQL", "Supabase", "MongoDB", "ChromaDB", "Qdrant"],
+    strongest: ["PostgreSQL", "Supabase"],
   },
   {
     id: "cloud",
-    title: "Cloud & DevOps",
-    description: "Containerized services, pipelines that check every change before it merges, and projects built in the AWS Sandbox, backed by three AWS certifications.",
-    skills: ["AWS", "Docker", "GitHub Actions", "CI/CD", "Vercel"],
-  },
-  {
-    id: "testing",
-    title: "Testing & QA",
-    description: "End-to-end, unit and API tests, plus access rules enforced in the database.",
-    skills: ["Playwright", "Jest", "React Testing Library", "API Testing", "Postman", "RBAC & RLS Security"],
+    title: "Cloud & QA",
+    description: "Containers, pipelines, tests and access rules. Projects built in the AWS Sandbox, backed by three AWS certifications.",
+    skills: ["Playwright", "Jest", "Docker", "GitHub Actions", "CI/CD", "React Testing Library", "API Testing", "Postman", "RBAC & RLS Security", "AWS", "Vercel"],
+    strongest: ["Playwright", "Jest", "Docker"],
   },
 ];
 
@@ -114,7 +126,7 @@ export const socials: Social[] = [
 export const experience: ExperienceEntry[] = [
   {
     role: "Software Engineer",
-    organization: "Jelly AI",
+    organization: "JellyWorks (formerly Jelly AI)",
     location: "Islamabad, PK",
     period: "Sept 2026 – Present",
     highlights: [
@@ -122,6 +134,17 @@ export const experience: ExperienceEntry[] = [
       "Build full-stack modules in Python and Node.js that connect language models to databases.",
       "Maintain code quality and debug live deployments, using AI-assisted development tools daily.",
     ],
+  },
+  {
+    role: "Co-founder",
+    organization: "Virobyte",
+    location: "Pakistan",
+    period: "Oct 2025 – Present",
+    highlights: [
+      "Own marketing and operations, winning client projects and delivering them.",
+      "Co-founded the agency, which builds web and mobile apps, AI agents and WhatsApp automation.",
+    ],
+    url: "https://www.virobyte.com/",
   },
   {
     role: "Software Engineering Intern",

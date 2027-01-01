@@ -1,111 +1,129 @@
 "use client";
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-import Architecture from "@/components/ui/Architecture";
-import Badges from "@/components/ui/Badges";
-import { GithubIcon } from "@/components/ui/BrandIcons";
-import ButtonLink from "@/components/ui/ButtonLink";
+import Words from "@/components/ui/Words";
+import { useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+import { clsx } from "clsx";
 import ProjectImage from "@/components/ui/ProjectImage";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { GITHUB_URL } from "@/data/profile";
-import { projects } from "@/data/projects";
-import { SPRING, reveal } from "@/lib/motion";
+import { projects, type Project } from "@/data/projects";
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+/** Selected work: rows on the left, and on the right a card that follows whichever row is current. */
 export default function Projects() {
+  const scope = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+
+  useGSAP(
+    () => {
+      gsap.utils.toArray<HTMLElement>("[data-row]").forEach((row, i) =>
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 55%",
+          end: "bottom 55%",
+          onToggle: ({ isActive }) => isActive && setActive(i),
+        })
+      );
+    },
+    { scope }
+  );
+
   return (
-    <section id="projects" className="relative overflow-hidden py-20 lg:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-60 top-1/4 h-[50rem] w-[50rem] bg-[radial-gradient(closest-side,rgba(200,121,44,0.14),transparent)]"
-      />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading title="Projects" />
+    <section id="projects" ref={scope} className="bg-espresso py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading title="Selected work" />
 
-        <div className="space-y-7">
-          {projects.map((project) => (
-            <motion.article
-              key={project.id}
-              id={project.id}
-              {...reveal(0, 50)}
-              whileHover={{ y: -4 }}
-              transition={SPRING}
-              className="gold-edge group/card grid scroll-mt-24 overflow-hidden rounded-lg border border-mocha bg-espresso-raised lg:grid-cols-[2fr_3fr]"
-            >
-              <div className="flex flex-col border-mocha max-lg:border-b lg:border-r">
-                <div className="relative aspect-[19/10] overflow-hidden border-b border-mocha">
-                  <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover/card:scale-105 motion-reduce:scale-none">
-                    <ProjectImage project={project} sizes="(min-width: 1024px) 430px, 100vw" />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col gap-4 p-6">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-champagne">{project.title}</h3>
-                    <p className="mt-1 font-medium text-ivory">{project.tagline}</p>
-                    {project.period && <p className="text-sm text-sand">{project.period}</p>}
-                  </div>
-                  <p className="text-[15px] leading-relaxed text-ivory">{project.description}</p>
-                  <div className="mt-auto flex flex-wrap gap-3 pt-1">
-                    {project.repoUrl && (
-                      <ButtonLink href={project.repoUrl} aria-label={`${project.title} on GitHub`}>
-                        <GithubIcon size={16} />
-                        GitHub
-                      </ButtonLink>
+        <div className="lg:grid lg:grid-cols-[5fr_6fr] lg:gap-14">
+          <ol>
+            {projects.map((project, i) => (
+              <li
+                key={project.id}
+                data-row
+                onPointerEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="border-t border-mocha py-10 lg:flex lg:min-h-[48vh] lg:flex-col lg:justify-center"
+              >
+                <a
+                  href={`#${project.id}`}
+                  className="group/row block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-burnt"
+                >
+                  <h3 data-title
+                    className={clsx(
+                      "flex items-center justify-between gap-4 text-4xl font-extrabold tracking-[-0.03em] transition-colors duration-300 sm:text-5xl",
+                      active === i ? "text-champagne" : "text-ivory lg:text-sand"
                     )}
-                    {project.liveUrl && (
-                      <ButtonLink href={project.liveUrl} aria-label={`Visit the ${project.title} website`}>
-                        <ExternalLink size={16} aria-hidden />
-                        Visit website
-                      </ButtonLink>
-                    )}
-                  </div>
+                  >
+                    <Words text={project.title} />
+                    <ArrowUpRight
+                      size={32}
+                      aria-hidden
+                      className="shrink-0 text-burnt transition-transform duration-300 group-hover/row:-translate-y-1 group-hover/row:translate-x-1"
+                    />
+                  </h3>
+                  <p className="mt-3 text-lg font-semibold text-ivory">{project.tagline}</p>
+                  <p className="mt-2 leading-relaxed text-sand">{project.description}</p>
+                </a>
+                <div className="mt-6 lg:hidden">
+                  <Card project={project} />
                 </div>
-              </div>
+              </li>
+            ))}
+          </ol>
 
-              <div className="flex flex-col gap-6 p-6 sm:p-7">
-                <Detail title="Architecture">
-                  <Architecture steps={project.architecture} />
-                </Detail>
-                <Detail title="Highlights">
-                  <Points items={project.bullets} />
-                </Detail>
-                <Detail title="Reliability & testing">
-                  <Points items={project.reliability} />
-                </Detail>
-                <div className="mt-auto">
-                  <Badges items={project.tags} />
+          {/* The same facts as the rows and case studies, drawn, so screen readers skip it. */}
+          <div aria-hidden className="hidden lg:block">
+            <div className="sticky top-28 grid">
+              {projects.map((project, i) => (
+                <div
+                  key={project.id}
+                  className={clsx(
+                    "col-start-1 row-start-1 transition duration-500 ease-out motion-reduce:transition-none",
+                    active === i ? "opacity-100" : "pointer-events-none translate-y-6 scale-[0.97] opacity-0"
+                  )}
+                >
+                  <Card project={project} />
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              ))}
+            </div>
+          </div>
         </div>
 
-        <motion.div {...reveal(0.2, 24)} className="mt-10 text-center">
-          <ButtonLink href={GITHUB_URL} variant="outline">
-            <GithubIcon size={16} />
-            More on GitHub
-          </ButtonLink>
-        </motion.div>
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-block font-semibold text-champagne underline decoration-burnt decoration-2 underline-offset-8"
+        >
+          More on GitHub
+        </a>
       </div>
     </section>
   );
 }
 
-function Detail({ title, children }: { title: string; children: ReactNode }) {
+/** A screenshot over a live diagram of how a request travels through the project. */
+function Card({ project }: { project: Project }) {
   return (
-    <div>
-      <h4 className="mb-2 text-sm font-semibold text-burnt-bright">{title}</h4>
-      {children}
+    <div className="rounded-[2rem] bg-burnt p-5 text-espresso sm:p-7">
+      <div className="relative aspect-[19/10] overflow-hidden rounded-2xl border-4 border-espresso">
+        <ProjectImage project={project} sizes="(min-width: 1024px) 560px, 100vw" />
+      </div>
+      <ol className="mt-5">
+        {project.architecture.map((step, i) => (
+          <li key={step}>
+            {i > 0 && (
+              <span className="relative ml-6 block h-4 w-0.5 bg-espresso/40">
+                <span className="flow-dot absolute -left-[3px] top-0 h-2 w-2 rounded-full bg-ivory" style={{ animationDelay: `${i * 0.3}s` }} />
+              </span>
+            )}
+            <span className="block rounded-full bg-espresso px-5 py-2 text-sm font-semibold text-champagne">{step}</span>
+          </li>
+        ))}
+      </ol>
     </div>
-  );
-}
-
-function Points({ items }: { items: string[] }) {
-  return (
-    <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ivory marker:text-burnt-bright">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
   );
 }

@@ -1,58 +1,59 @@
-"use client";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { SOCIAL_ICONS } from "@/components/ui/BrandIcons";
-import SectionHeading from "@/components/ui/SectionHeading";
+import Words from "@/components/ui/Words";
+import { ArrowUpRight, Box, FileText, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import ButtonLink from "@/components/ui/ButtonLink";
 import { profile, socials } from "@/data/profile";
-import { SPRING, reveal } from "@/lib/motion";
+import { SANCTUM_HASH } from "@/lib/sanctum";
 
-/** Email first, as most recruiters will want that one. */
-const WAYS = [...socials].sort((a, b) => Number(b.id === "email") - Number(a.id === "email"));
+const social = (id: string) => socials.find((entry) => entry.id === id)!;
 
+const LINKS = [
+  { label: "GitHub", href: social("github").href, icon: GithubIcon },
+  { label: "LinkedIn", href: social("linkedin").href, icon: LinkedinIcon },
+  { label: "Resume PDF", href: "/resume", icon: FileText },
+  { label: "3D Sanctum", href: SANCTUM_HASH, icon: Box },
+];
+
+/** The closing block of the page. */
 export default function Contact() {
+  const email = social("email");
+
   return (
-    <section id="contact" className="relative overflow-hidden bg-mocha py-20 lg:py-24">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 -top-40 h-[40rem] w-[40rem] bg-[radial-gradient(closest-side,rgba(30,23,17,0.45),transparent)]"
-      />
-      <div className="relative mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        <SectionHeading
-          title="Contact"
-          subtitle={`${profile.availability}. Email is the quickest way to reach me.`}
-        />
-        <ul className="space-y-3">
-          {WAYS.map(({ id, label, href, display }, i) => {
-            const Icon = SOCIAL_ICONS[id];
-            return (
-              <motion.li key={id} {...reveal(i * 0.1, 24)}>
-                <motion.a
-                  href={href}
-                  target={id === "email" ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  whileHover={{ x: 6 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={SPRING}
-                  className="gold-edge group/way flex items-center gap-4 rounded-lg border border-champagne/25 bg-espresso/60 px-5 py-4 text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
-                >
-                  <span className="text-champagne transition-transform duration-300 group-hover/way:scale-110">
-                    <Icon size={20} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-sand">{label}</span>
-                    <span className="block break-words font-semibold">{display}</span>
-                  </span>
-                  <ArrowUpRight
-                    size={20}
-                    aria-hidden
-                    className="shrink-0 text-champagne transition-transform duration-300 group-hover/way:-translate-y-0.5 group-hover/way:translate-x-0.5"
-                  />
-                </motion.a>
-              </motion.li>
-            );
-          })}
+    <footer id="contact" className="overflow-hidden bg-espresso pt-24 lg:pt-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div data-reveal>
+          <h2 data-title className="max-w-[13ch] text-[clamp(3rem,8.5vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.045em] text-ivory">
+            <Words text="Tell me what you need built" />
+          </h2>
+          <ButtonLink href={email.href} size="lg" className="mt-10 max-w-full !text-base sm:!px-10 sm:!py-5 sm:!text-xl">
+            <Mail size={22} aria-hidden className="shrink-0 max-sm:hidden" />
+            {email.display}
+          </ButtonLink>
+        </div>
+
+        <ul data-reveal className="mt-16 grid grid-cols-2 border-l border-t border-mocha">
+          {LINKS.map(({ label, href, icon: Icon }) => (
+            <li key={label} className="border-b border-r border-mocha">
+              <a
+                href={href}
+                {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                className="group/link flex h-full items-center gap-3 px-4 py-6 font-bold text-champagne transition-colors hover:bg-burnt hover:text-espresso focus-visible:outline-2 focus-visible:outline-champagne sm:px-8 sm:text-2xl"
+              >
+                <Icon size={22} aria-hidden />
+                <span className="flex-1">{label}</span>
+                <ArrowUpRight size={22} aria-hidden className="max-sm:hidden" />
+              </a>
+            </li>
+          ))}
         </ul>
+
+        <p className="mt-10 text-sm text-sand">
+          {profile.availability}. © {new Date().getFullYear()} {profile.name}
+        </p>
       </div>
-    </section>
+      <p aria-hidden data-title className="mt-6 select-none whitespace-nowrap pb-4 text-center font-display text-[12.4vw] font-semibold leading-none text-champagne">
+        <Words text={profile.name} by="letter" />
+      </p>
+    </footer>
   );
 }

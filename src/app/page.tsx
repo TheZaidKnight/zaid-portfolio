@@ -1,33 +1,29 @@
 import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import Hero from "@/components/sections/Hero";
-import Projects from "@/components/sections/Projects";
-import Experience from "@/components/sections/Experience";
-import Skills from "@/components/sections/Skills";
-import Bonus3D from "@/components/sections/Bonus3D";
+import CaseStudies from "@/components/sections/CaseStudies";
 import Chat from "@/components/sections/Chat";
 import Contact from "@/components/sections/Contact";
-import SectionDivider from "@/components/ui/SectionDivider";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Reveals from "@/components/ui/Reveals";
 import ViewSwitcher from "@/components/ViewSwitcher";
 
 export default function Home() {
   return (
     <ViewSwitcher>
-      <Navbar />
-      <main>
-        <Hero />
-        <SectionDivider />
-        <Projects />
-        <SectionDivider />
-        <Experience />
-        <SectionDivider />
-        <Skills />
-        <SectionDivider />
-        <Chat />
-        <Bonus3D />
+      <Reveals>
+        <Navbar />
+        <main>
+          <Hero />
+          <Projects />
+          <CaseStudies />
+          <Experience />
+          <Skills />
+          <Chat />
+        </main>
         <Contact />
-      </main>
-      <Footer />
+      </Reveals>
     </ViewSwitcher>
   );
 }

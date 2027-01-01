@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Inter } from "next/font/google";
+import { Cinzel, Geist } from "next/font/google";
 import { GITHUB_URL, profile } from "@/data/profile";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" });
 
 const title = `${profile.name} | ${profile.roles[0]}`;
@@ -25,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${cinzel.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={cn(geist.variable, cinzel.variable, "font-sans")}>
       <body className="antialiased">
         {/* Entrance animations start hidden, so show everything when there are no scripts to run them. */}
         <noscript>

@@ -67,7 +67,7 @@ export const projects: Project[] = [
   {
     id: "nexus-crm",
     title: "Nexus CRM",
-    tagline: "CRM Dashboard with AI Forecasting",
+    tagline: "Enterprise AI CRM with Forecasting",
     description:
       "Tracks customer relationships, forecasts revenue and analyzes customer sentiment.",
     architecture: ["Next.js", "Server Actions + API routes", "Supabase PostgreSQL", "Flask AI service"],
@@ -84,5 +84,26 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Supabase", "Flask", "TensorFlow", "Playwright", "Jest"],
     repoUrl: "https://github.com/TheZaidKnight/crm-ai-dashboard",
     image: "/projects/nexus-crm.png",
+  },
+  {
+    id: "sqalify",
+    title: "SQAlify",
+    tagline: "Game That Teaches Software Testing",
+    period: "Sept 2025 – June 2026",
+    description:
+      "A Unity game that teaches software quality assurance through nine playable levels. Our final year project, built by a team of three.",
+    architecture: ["Player input", "Level engine", "World & quiz systems", "JSON save data"],
+    bullets: [
+      "Built World 1, Black Box Nexus: levels on exploratory, input/output and boundary value testing",
+      "Built the item shop, where players spend earned coins on cosmetic items",
+      "Shared the UI, menus, quizzes, BuggBoard task tracker, testing and debugging with my two teammates",
+    ],
+    reliability: [
+      "Automated white-box tests for coverage and complexity logic, with Unity Test Runner and NUnit",
+      "Test cases for login, scoring, level unlocks and saved progress",
+      "User testing with 20 software engineering students: 85% said the white-box levels made coverage and complexity significantly easier to grasp than whiteboard exercises",
+    ],
+    tags: ["Unity", "C#", "NUnit", "Figma", "Git"],
+    image: "/projects/sqalify.png",
   },
 ];

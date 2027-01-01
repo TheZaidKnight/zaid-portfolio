@@ -33,10 +33,11 @@ export const CHUNKS: Chunk[] = [
     title: `Skills: ${title}`,
     text: `${description}\nTools: ${skills.join(", ")}.`,
     keywords: {
+      ai: "tech stack technologies llm artificial intelligence machine learning agents chatbot",
       frontend: "tech stack technologies frontend full-stack web javascript ui",
-      backend: "tech stack technologies api database llm artificial intelligence machine learning agents chatbot",
-      cloud: "tech stack technologies deploy deployment hosting infrastructure pipeline containers",
-      testing: "tech stack technologies qa sqa quality assurance tests e2e unit automation security approach",
+      backend: "tech stack technologies api server backend",
+      data: "tech stack technologies database sql vector storage",
+      cloud: "tech stack technologies deploy deployment hosting infrastructure pipeline containers qa sqa quality assurance tests testing e2e unit automation security approach",
     }[id],
   })),
   {

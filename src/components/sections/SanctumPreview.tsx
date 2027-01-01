@@ -44,7 +44,7 @@ export default function SanctumPreview() {
   return (
     // The pointer is measured against this still frame, as the card itself moves.
     <div onPointerEnter={preloadSanctum} onPointerMove={lean} onPointerLeave={settle}>
-      {/* The same link as the button beside it, so it is left out for keyboards and screen readers. */}
+      {/* The same link as the button above it, so it is left out for keyboards and screen readers. */}
       <motion.a
         href={SANCTUM_HASH}
         tabIndex={-1}
@@ -53,15 +53,16 @@ export default function SanctumPreview() {
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         transition={SPRING}
-        className="gold-edge relative block rounded-lg overflow-hidden border border-mocha"
+        className="relative block overflow-hidden rounded-[2rem] border-4 border-espresso"
       >
-        <span className="relative block aspect-[16/10] overflow-hidden">
+        <span className="relative block aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
           <Image
             src={sanctumPreview}
             alt=""
             fill
             placeholder="blur"
-            sizes="(min-width: 1024px) 560px, 115vw"
+            quality={90}
+            sizes="(min-width: 1152px) 1300px, 130vw"
             className="preview-drift object-cover"
           />
           <span className="preview-shimmer absolute -inset-1/4 bg-[radial-gradient(closest-side,rgba(219,143,66,0.34),rgba(200,121,44,0.1)_55%,transparent)] mix-blend-screen" />
