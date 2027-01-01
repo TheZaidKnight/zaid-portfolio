@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Zaid Masood — Full-Stack Engineer & AI Integrations",
   description:
-    "Portfolio of Zaid Masood, a Full-Stack Engineer specializing in the MERN stack, AI/NLP integrations with LangChain & OpenAI, and Quality Assurance automation.",
+    "Portfolio of Zaid Masood, a Full-Stack Engineer working with Next.js, TypeScript, AI/RAG, AWS and Docker.",
   keywords: [
     "Zaid Masood",
     "Full-Stack Developer",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080b14",
+  themeColor: "#1e1711",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,8 +52,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased">{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="antialiased">
+        {/* Entrance animations start hidden, so show everything when there are no scripts to run them. */}
+        <noscript>
+          <style>{'[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }'}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,140 +1,79 @@
 "use client";
 import { motion } from "framer-motion";
-import { ExternalLink, ChevronRight } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Badge from "@/components/ui/Badge";
-import GlowButton from "@/components/ui/GlowButton";
+import { ExternalLink } from "lucide-react";
+import Badges from "@/components/ui/Badges";
+import { GithubIcon } from "@/components/ui/BrandIcons";
+import ButtonLink from "@/components/ui/ButtonLink";
 import ProjectImage from "@/components/ui/ProjectImage";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { socials } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { SPRING, reveal } from "@/lib/motion";
 
-function GithubIcon({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-    </svg>
-  );
-}
+const github = socials.find(({ id }) => id === "github");
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-28">
-      {/* Background accent */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute right-0 top-1/3 h-[600px] w-[600px] opacity-5 rounded-full"
-          style={{
-            background: "radial-gradient(circle, var(--violet) 0%, transparent 70%)",
-            filter: "blur(60px)",
-          }}
-        />
-      </div>
-
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="projects" className="relative overflow-hidden py-20 lg:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-60 top-1/4 h-[50rem] w-[50rem] bg-[radial-gradient(closest-side,rgba(200,121,44,0.14),transparent)]"
+      />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           label="Showroom"
-          title="Featured Projects"
-          subtitle="A selection of my most impactful work — spanning full-stack apps, AI integrations, and QA frameworks."
+          title="Featured projects"
+          subtitle="Three products, from legal AI to clinic operations."
         />
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-7 lg:grid-cols-3">
           {projects.map((project, i) => (
             <motion.article
               key={project.id}
               id={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              {...reveal(i * 0.12, 50)}
               whileHover={{ y: -8 }}
-              className={`glass rounded-2xl overflow-hidden flex flex-col transition-all duration-300 group ${
-                project.accentColor === "cyan"
-                  ? "hover:border-[var(--cyan)]/30 hover:shadow-[0_8px_60px_rgba(0,212,255,0.08)]"
-                  : "hover:border-violet-500/30 hover:shadow-[0_8px_60px_rgba(124,58,237,0.08)]"
-              }`}
+              transition={SPRING}
+              className="gold-edge group/card flex flex-col overflow-hidden rounded-lg border border-mocha bg-espresso-raised"
             >
-              {/* Screenshot */}
-              <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-[var(--surface-2)] to-[var(--surface)] border-b border-[var(--border)]">
-                <ProjectImage project={project} theme="modern" sizes="(min-width: 1024px) 33vw, 100vw" />
-
-                {/* Accent corner glow */}
-                <div
-                  className={`pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full opacity-30 transition-opacity duration-300 group-hover:opacity-50 ${
-                    project.accentColor === "cyan" ? "bg-[var(--cyan)]" : "bg-violet-500"
-                  }`}
-                  style={{ filter: "blur(40px)" }}
-                />
-
-                {/* Number badge */}
-                <div className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-sm font-mono text-xs text-[var(--text-primary)]">
-                  {String(i + 1).padStart(2, "0")}
+              <div className="relative aspect-[19/10] overflow-hidden border-b border-mocha">
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover/card:scale-105 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:rotate-none">
+                  <ProjectImage project={project} sizes="(min-width: 1024px) 350px, 100vw" />
                 </div>
+                {/* Warm light from the corner, brighter on hover */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 bg-[radial-gradient(closest-side,rgba(219,143,66,0.7),transparent)] opacity-40 transition-opacity duration-500 group-hover/card:opacity-90"
+                />
               </div>
 
-              {/* Card Body */}
               <div className="flex flex-1 flex-col gap-4 p-6">
-                {/* Tagline */}
-                <p
-                  className={`font-mono text-xs uppercase tracking-wider ${
-                    project.accentColor === "cyan" ? "text-[var(--cyan)]" : "text-violet-400"
-                  }`}
-                >
-                  {project.tagline}
-                </p>
-
-                {/* Title */}
-                <h3 className="text-xl font-bold text-[var(--text-primary)] leading-tight">
-                  {project.title}
-                </h3>
-                {project.period && (
-                  <p className="-mt-2 font-mono text-xs text-[var(--text-secondary)]">{project.period}</p>
-                )}
-
-                {/* Description */}
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {project.description}
-                </p>
-
-                {/* Architecture bullets */}
-                <ul className="flex flex-col gap-2 mt-1">
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-champagne">{project.title}</h3>
+                  <p className="mt-1 font-medium text-ivory">{project.tagline}</p>
+                  {project.period && <p className="text-sm text-sand">{project.period}</p>}
+                </div>
+                <p className="text-[15px] leading-relaxed text-ivory">{project.description}</p>
+                <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-sand marker:text-burnt-bright">
                   {project.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
-                      <ChevronRight
-                        size={12}
-                        className={`mt-0.5 shrink-0 ${
-                          project.accentColor === "cyan" ? "text-[var(--cyan)]" : "text-violet-400"
-                        }`}
-                      />
-                      {bullet}
-                    </li>
+                    <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
-                  {project.tags.map((tag, ti) => (
-                    <Badge key={tag} color={project.tagColors[ti]}>
-                      {tag}
-                    </Badge>
-                  ))}
+                <div className="mt-auto pt-2">
+                  <Badges items={project.tags} />
                 </div>
-
-                {/* Actions */}
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex flex-wrap gap-3 pt-1">
                   {project.repoUrl && (
-                    <GlowButton href={project.repoUrl} variant="primary" size="sm">
-                      <GithubIcon size={14} />
+                    <ButtonLink href={project.repoUrl} aria-label={`${project.title} on GitHub`}>
+                      <GithubIcon size={16} />
                       GitHub
-                    </GlowButton>
+                    </ButtonLink>
                   )}
                   {project.liveUrl && (
-                    <GlowButton
-                      href={project.liveUrl}
-                      variant={project.repoUrl ? "secondary" : "primary"}
-                      size="sm"
-                    >
-                      <ExternalLink size={14} />
-                      Visit Website
-                    </GlowButton>
+                    <ButtonLink href={project.liveUrl} aria-label={`Visit the ${project.title} website`}>
+                      <ExternalLink size={16} aria-hidden />
+                      Visit website
+                    </ButtonLink>
                   )}
                 </div>
               </div>
@@ -142,24 +81,15 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* GitHub CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-14 text-center"
-        >
-          <p className="mb-4 text-sm text-[var(--text-muted)]">Want to see more?</p>
-          <GlowButton
-            href="https://github.com/TheZaidKnight"
-            variant="secondary"
-            size="md"
-          >
-            <GithubIcon size={16} />
-            View all on GitHub
-          </GlowButton>
-        </motion.div>
+        {github && (
+          <motion.div {...reveal(0.2, 24)} className="mt-14 text-center">
+            <p className="mb-4 text-sand">Want to see more?</p>
+            <ButtonLink href={github.href} variant="outline">
+              <GithubIcon size={16} />
+              View all on GitHub
+            </ButtonLink>
+          </motion.div>
+        )}
       </div>
     </section>
   );

@@ -31,7 +31,7 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
       className="pointer-events-none fixed inset-0 z-40 select-none"
     >
-      <div className="absolute left-3 top-[4.5rem] w-64 rounded-md border border-[#c8a45c]/50 bg-[#17130f]/85 p-3 backdrop-blur-md sm:left-6 sm:top-5 sm:w-72">
+      <div className="absolute left-3 top-[4.5rem] w-64 rounded-md border border-burnt/50 bg-espresso/85 p-3 backdrop-blur-md sm:left-6 sm:top-5 sm:w-72">
         <HealthBar hp={stats.hp} />
         <dl className="mt-2.5 grid grid-cols-3 text-center">
           <Figure label="Wave" value={stats.wave} />
@@ -44,14 +44,14 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
 
       {!over && (
         <>
-          <p className="absolute inset-x-0 bottom-6 mx-auto w-max rounded-md bg-[#12100d]/75 px-4 py-2 text-xs text-stone-200 max-lg:hidden pointer-coarse:hidden">
+          <p className="absolute inset-x-0 bottom-6 mx-auto w-max rounded-md bg-espresso/75 px-4 py-2 text-xs text-ivory max-lg:hidden pointer-coarse:hidden">
             <Key>WASD</Key> or <Key>Arrows</Key> move, <Key>Space</Key> or <Key>Click</Key> strike, <Key>Shift</Key> or{" "}
             <Key>E</Key> dash
           </p>
           <button
             type="button"
             onClick={onExit}
-            className="pointer-events-auto absolute left-3 top-[12.5rem] inline-flex items-center gap-2 rounded-lg border border-amber-200/25 bg-[#12100d]/80 px-3.5 py-2 text-xs font-medium text-amber-100 backdrop-blur-md transition-colors hover:border-amber-200/60 focus-visible:outline-2 focus-visible:outline-amber-300 sm:left-6 sm:top-auto sm:bottom-5 pointer-coarse:sm:bottom-auto pointer-coarse:sm:top-36"
+            className="pointer-events-auto absolute left-3 top-[12.5rem] inline-flex items-center gap-2 rounded-lg border border-champagne/25 bg-espresso/80 px-3.5 py-2 text-xs font-medium text-champagne backdrop-blur-md transition-colors hover:border-champagne/60 focus-visible:outline-2 focus-visible:outline-champagne sm:left-6 sm:top-auto sm:bottom-5 pointer-coarse:sm:bottom-auto pointer-coarse:sm:top-36"
           >
             <LogOut size={14} aria-hidden />
             Exit to Sanctum
@@ -66,7 +66,7 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
 }
 
 function Key({ children }: { children: string }) {
-  return <kbd className="font-sans font-semibold text-[#f6e7c8]">{children}</kbd>;
+  return <kbd className="font-sans font-semibold text-champagne">{children}</kbd>;
 }
 
 function HealthBar({ hp }: { hp: number }) {
@@ -74,8 +74,8 @@ function HealthBar({ hp }: { hp: number }) {
   return (
     <>
       <div className="mb-1 flex items-baseline justify-between">
-        <span className="font-rpg text-sm font-semibold text-[#f6e7c8]">TheZaidKnight</span>
-        <span className="text-xs tabular-nums text-stone-200">
+        <span className="font-display text-sm font-semibold text-champagne">TheZaidKnight</span>
+        <span className="text-xs tabular-nums text-ivory">
           {hp} / {MAX_HP}
         </span>
       </div>
@@ -85,7 +85,7 @@ function HealthBar({ hp }: { hp: number }) {
         aria-valuemin={0}
         aria-valuemax={MAX_HP}
         aria-valuenow={hp}
-        className="relative h-3.5 overflow-hidden rounded-[3px] border border-[#c8a45c]/70 bg-black/70"
+        className="relative h-3.5 overflow-hidden rounded-[3px] border border-burnt/70 bg-black/70"
       >
         {/* The pale bar lags behind, showing how much the last blow took */}
         <div className="absolute inset-y-0 left-0 bg-[#f3c9a0]/70 transition-[width] delay-200 duration-500" style={{ width: `${share}%` }} />
@@ -103,8 +103,8 @@ function HealthBar({ hp }: { hp: number }) {
 function Figure({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col-reverse">
-      <dt className="text-[11px] text-[#d9c39a]">{label}</dt>
-      <dd className="font-rpg text-xl font-semibold leading-tight text-[#f6e7c8]">{value}</dd>
+      <dt className="text-[11px] text-sand">{label}</dt>
+      <dd className="font-display text-xl font-semibold leading-tight text-champagne">{value}</dd>
     </div>
   );
 }
@@ -121,7 +121,7 @@ function WaveBanner({ phase, wave }: { phase: string; wave: number }) {
             // Steps back once read, so it never covers the fight.
             animate={{ opacity: [0, 1, 1, 0], scale: [1.25, 1, 1, 0.98] }}
             transition={{ duration: 1.9, times: [0, 0.15, 0.75, 1] }}
-            className="font-rpg text-3xl font-semibold text-[#fbe3ae] [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_34px_rgba(255,130,50,0.6)] sm:text-5xl"
+            className="font-display text-3xl font-semibold text-champagne [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_34px_rgba(255,130,50,0.6)] sm:text-5xl"
           >
             {text}
           </motion.p>
@@ -147,13 +147,13 @@ function Defeat({ game, onExit }: SiegeHudProps) {
         tabIndex={-1}
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0, transition: { delay: 0.6 } }}
-        className="relative w-full max-w-sm rounded-md border border-[#c8a45c]/60 bg-[#17130f]/95 px-6 py-8 text-center shadow-2xl outline-none"
+        className="relative w-full max-w-sm rounded-md border border-burnt/60 bg-espresso/95 px-6 py-8 text-center shadow-2xl outline-none"
       >
         <GrimoireOrnaments />
-        <h2 id="siege-over" className="font-rpg text-3xl font-semibold text-[#fbeccb]">
+        <h2 id="siege-over" className="font-display text-3xl font-semibold text-champagne">
           The knight falls
         </h2>
-        <p className="mt-2 text-sm text-stone-200">
+        <p className="mt-2 text-sm text-ivory">
           {record ? "Your longest stand yet." : "The shadows will return. So will you."}
         </p>
         <dl className="mt-5 grid grid-cols-3 text-center">
@@ -166,7 +166,7 @@ function Defeat({ game, onExit }: SiegeHudProps) {
           <button
             type="button"
             onClick={onExit}
-            className="rounded-[4px] px-4 py-2.5 text-sm font-medium text-[#e9d6ae] hover:bg-[#c8a45c]/15 focus-visible:outline-2 focus-visible:outline-[#e6c57c]"
+            className="rounded-[4px] px-4 py-2.5 text-sm font-medium text-sand hover:bg-burnt/15 focus-visible:outline-2 focus-visible:outline-champagne"
           >
             Exit to Sanctum
           </button>
@@ -195,7 +195,7 @@ function TouchControls({ inputRef, dashReady }: { inputRef: RefObject<SiegeInput
     knob.current?.style.setProperty("transform", "none");
   };
   const button =
-    "pointer-events-auto flex touch-none items-center justify-center rounded-full border-2 text-[#ffe9c4] backdrop-blur-sm active:scale-95";
+    "pointer-events-auto flex touch-none items-center justify-center rounded-full border-2 text-champagne backdrop-blur-sm active:scale-95";
 
   return (
     <div className="hidden pointer-coarse:block">
@@ -208,9 +208,9 @@ function TouchControls({ inputRef, dashReady }: { inputRef: RefObject<SiegeInput
         onPointerMove={steer}
         onPointerUp={letGo}
         onPointerCancel={letGo}
-        className="pointer-events-auto absolute bottom-7 left-6 flex h-32 w-32 touch-none items-center justify-center rounded-full border-2 border-[#c8a45c]/60 bg-[#12100d]/55"
+        className="pointer-events-auto absolute bottom-7 left-6 flex h-32 w-32 touch-none items-center justify-center rounded-full border-2 border-burnt/60 bg-espresso/55"
       >
-        <div ref={knob} className="h-14 w-14 rounded-full border border-[#e6c57c] bg-[#c8a45c]/60" />
+        <div ref={knob} className="h-14 w-14 rounded-full border border-champagne bg-burnt/60" />
       </div>
       <button
         type="button"
@@ -232,7 +232,7 @@ function TouchControls({ inputRef, dashReady }: { inputRef: RefObject<SiegeInput
         onPointerCancel={() => {
           inputRef.current.attack = false;
         }}
-        className={`${button} absolute bottom-14 right-5 h-20 w-20 border-[#e6c57c]/80 bg-[#7e1f22]/75`}
+        className={`${button} absolute bottom-14 right-5 h-20 w-20 border-champagne/80 bg-[#7e1f22]/75`}
       >
         <Sword size={30} aria-hidden />
       </button>

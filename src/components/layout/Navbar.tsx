@@ -1,157 +1,170 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Terminal } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { Castle, Menu, X } from "lucide-react";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { profile } from "@/data/profile";
+import { EASE } from "@/lib/motion";
+import { preloadSanctum } from "@/lib/preloadSanctum";
+import { SANCTUM_HASH } from "@/lib/sanctum";
 
-const navLinks = [
-  { label: "About", href: "#experience" },
+/** The sections on the page, in the order they appear. */
+const LINKS = [
   { label: "Projects", href: "#projects" },
-  { label: "Chat", href: "#chat" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+/** Sections without a link of their own keep the one before them lit, so the highlight never drops out. */
+const SHOWN_AS: Record<string, string> = { chat: "skills" };
+
+/** The id of the section crossing the middle of the screen. */
+function useActiveSection() {
+  const [active, setActive] = useState("hero");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find(({ isIntersecting }) => isIntersecting);
+        if (current) setActive(SHOWN_AS[current.target.id] ?? current.target.id);
+      },
+      { rootMargin: "-45% 0px -54% 0px" }
+    );
+    document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return active;
+}
+
+function useScrolled() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const sections = ["hero", "experience", "projects", "chat"];
-    const observers = sections.map((id) => {
-      const el = document.getElementById(id);
-      if (!el) return null;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActiveSection(id);
-        },
-        { threshold: 0.4 }
-      );
-      obs.observe(el);
-      return obs;
-    });
-    return () => observers.forEach((o) => o?.disconnect());
-  }, []);
+  return scrolled;
+}
 
-  const handleNavClick = useCallback((href: string) => {
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }, []);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+  const scrolled = useScrolled();
+
+  /** `pill` names the highlight that slides between links. */
+  const links = (pill: string, className: string) =>
+    LINKS.map(({ label, href }) => {
+      const current = href === `#${active}`;
+      const props = {
+        "aria-current": current ? ("true" as const) : undefined,
+        onClick: () => setOpen(false),
+        className: `group/link relative block rounded-md font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-champagne ${className} ${
+          current ? "text-champagne" : "text-sand hover:text-champagne"
+        }`,
+      };
+      const content = (
+        <>
+          {current && (
+            <motion.span
+              layoutId={pill}
+              className="absolute inset-0 rounded-md border border-burnt/60 bg-burnt/15"
+              transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+            />
+          )}
+          <span className="relative">
+            {label}
+            {!current && (
+              <span
+                aria-hidden
+                className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-burnt-bright transition-transform duration-300 group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100"
+              />
+            )}
+          </span>
+        </>
+      );
+      return (
+        <li key={href}>
+          <a href={href} {...props}>
+            {content}
+          </a>
+        </li>
+      );
+    });
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--border)] shadow-[0_4px_32px_rgba(0,0,0,0.4)]"
-            : "bg-transparent"
-        }`}
-      >
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-          {/* Logo */}
-          <a
-            href="#hero"
-            onClick={(e) => { e.preventDefault(); handleNavClick("#hero"); }}
-            className="flex items-center gap-2 group"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--cyan)]/20 to-[var(--violet)]/20 border border-[var(--cyan)]/30 transition-all duration-300 group-hover:border-[var(--cyan)]/60 group-hover:shadow-[0_0_16px_var(--cyan-glow)]">
-              <Terminal size={14} className="text-[var(--cyan)]" />
-            </div>
-            <span className="font-bold text-[var(--text-primary)] tracking-tight">
-              ZM<span className="text-[var(--cyan)]">.</span>
-            </span>
-          </a>
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: EASE }}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${
+        scrolled || open
+          ? "border-mocha bg-espresso/95 shadow-[0_4px_32px_rgba(0,0,0,0.4)] backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+        <a
+          href="#hero"
+          className="font-display whitespace-nowrap text-lg font-semibold text-champagne transition-[color,text-shadow] duration-300 hover:text-ivory hover:[text-shadow:0_0_18px_rgba(219,143,66,0.9)] focus-visible:outline-2 focus-visible:outline-champagne"
+        >
+          {profile.name}
+        </a>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const sectionId = link.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                    isActive
-                      ? "text-[var(--cyan)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-lg bg-[var(--cyan)]/8 border border-[var(--cyan)]/20"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </a>
-              );
-            })}
+        <ul className="hidden items-center md:flex lg:gap-2">{links("nav-pill", "px-2 py-1.5 text-[15px] lg:px-3")}</ul>
 
-            <a
-              href="#chat"
-              onClick={(e) => { e.preventDefault(); handleNavClick("#chat"); }}
-              className="ml-4 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-[var(--cyan)]/15 to-[var(--violet)]/15 border border-[var(--cyan)]/30 text-[var(--cyan)] hover:border-[var(--cyan)]/60 hover:shadow-[0_0_20px_var(--cyan-dim)] transition-all duration-300"
-            >
-              Hire Me
-            </a>
-          </div>
-
-          {/* Mobile hamburger */}
+        <div className="flex items-center gap-2">
+          <ButtonLink href="/resume" variant="subtle" className="max-sm:hidden">
+            Resume
+          </ButtonLink>
+          <ButtonLink href={SANCTUM_HASH} variant="outline" onPointerEnter={preloadSanctum} onFocus={preloadSanctum}>
+            <Castle size={16} aria-hidden />
+            3D Sanctum
+          </ButtonLink>
           <button
             suppressHydrationWarning
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-active)] transition-all duration-200"
-            aria-label="Toggle mobile menu"
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 items-center justify-center rounded-md text-champagne transition hover:bg-champagne/10 focus-visible:outline-2 focus-visible:outline-champagne active:scale-90 md:hidden"
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
-        </nav>
-      </motion.header>
+        </div>
+      </nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
-        {mobileOpen && (
+        {open && (
           <motion.div
             key="mobile-menu"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-16 z-40 glass border-b border-[var(--border)] md:hidden"
+            id="mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="overflow-hidden md:hidden"
           >
-            <div className="flex flex-col gap-1 p-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className="px-4 py-3 rounded-xl text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 transition-all duration-200"
+            <ul className="border-t border-mocha px-5 py-3">
+              {links("mobile-pill", "px-4 py-3 text-base")}
+              <li className="mt-2 border-t border-mocha pt-2 sm:hidden">
+                <Link
+                  href="/resume"
+                  className="block rounded-md px-4 py-3 font-medium text-sand transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-champagne"
                 >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="#chat"
-                onClick={(e) => { e.preventDefault(); handleNavClick("#chat"); }}
-                className="mt-2 px-4 py-3 rounded-xl text-sm font-semibold text-center bg-gradient-to-r from-[var(--cyan)]/15 to-[var(--violet)]/15 border border-[var(--cyan)]/30 text-[var(--cyan)]"
-              >
-                Hire Me
-              </a>
-            </div>
+                  Resume
+                </Link>
+              </li>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </motion.header>
   );
 }

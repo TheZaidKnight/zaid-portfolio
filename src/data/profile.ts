@@ -3,7 +3,6 @@ export interface Focus {
   title: string;
   description: string;
   skills: string[];
-  accent: "cyan" | "violet";
 }
 
 export interface Stat {
@@ -44,6 +43,10 @@ export const profile = {
   name: "Zaid Masood",
   handle: "TheZaidKnight",
   roles: ["Full-Stack Engineer", "AI & NLP Integration", "Quality Assurance"],
+  /** One plain sentence for visitors who don't write code. */
+  pitch:
+    "I build web products end to end and add AI that does real work, from reviewing legal contracts to forecasting revenue.",
+  coreStack: ["Next.js", "TypeScript", "AI/RAG", "AWS", "Docker"],
   availability: "Available for opportunities",
   bio: "Building intelligent, scalable applications with the MERN stack, weaving in AI & LLM-powered capabilities, and shipping with confidence backed by rigorous QA.",
 };
@@ -55,7 +58,6 @@ export const focuses: Focus[] = [
     description:
       "Architecting full-stack applications from the ground up — responsive React UIs, RESTful Node/Express APIs, and flexible MongoDB data models. Clean code, scalable patterns.",
     skills: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "Supabase", "TypeScript", "Next.js", "Redux"],
-    accent: "cyan",
   },
   {
     id: "ai",
@@ -63,7 +65,6 @@ export const focuses: Focus[] = [
     description:
       "Integrating large language models and retrieval-augmented generation pipelines into production products. Building intelligent assistants, semantic search, and NLP microservices.",
     skills: ["LangGraph", "LangChain", "OpenAI", "RAG", "Qdrant", "Vector DBs", "Python", "FastAPI"],
-    accent: "violet",
   },
   {
     id: "qa",
@@ -71,7 +72,6 @@ export const focuses: Focus[] = [
     description:
       "Ensuring every release is bulletproof through automated end-to-end, integration, and unit testing. Advocating for quality as a first-class engineering concern.",
     skills: ["Jest", "Playwright", "RTL", "CI/CD", "GitHub Actions", "Postman"],
-    accent: "cyan",
   },
 ];
 

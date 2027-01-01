@@ -47,7 +47,7 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 0.4 } }}
       exit={{ opacity: 0, y: 24, transition: { duration: 0.2 } }}
-      className="fixed inset-x-2 bottom-2 z-40 mx-auto max-w-md rounded-md border border-[#c8a45c]/60 bg-[#17130f]/90 p-3 text-stone-200 shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:bottom-5"
+      className="fixed inset-x-2 bottom-2 z-40 mx-auto max-w-md rounded-md border border-burnt/60 bg-espresso/90 p-3 text-ivory shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:bottom-5"
     >
       <div className="mb-3 flex items-center gap-2">
         <div className="flex-1">
@@ -64,7 +64,7 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
             onClick={onSiege}
             aria-label="Enter the secret trial, Sanctum Siege"
             title="Sanctum Siege"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#d9c39a]/80 transition-colors hover:bg-[#a83232]/30 hover:text-[#ffd9c8] focus-visible:outline-2 focus-visible:outline-[#e6c57c]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sand/80 transition-colors hover:bg-[#a83232]/30 hover:text-[#ffd9c8] focus-visible:outline-2 focus-visible:outline-champagne"
           >
             <Swords size={17} aria-hidden />
           </button>
@@ -73,7 +73,7 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
           type="button"
           onClick={onClose}
           aria-label="Close and return to overview"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#d9c39a] transition-colors hover:bg-[#c8a45c]/15 hover:text-[#f6e7c8] focus-visible:outline-2 focus-visible:outline-[#e6c57c]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sand transition-colors hover:bg-burnt/15 hover:text-champagne focus-visible:outline-2 focus-visible:outline-champagne"
         >
           <X size={18} aria-hidden />
         </button>
@@ -101,8 +101,8 @@ function DiceHud({ game }: { game: TavernDiceGame }) {
 function Score({ name, roll, wins }: { name: string; roll: Pair | null; wins: number }) {
   return (
     <div className="flex-1 text-center">
-      <p className="font-rpg text-sm font-semibold text-[#f6e7c8]">{name}</p>
-      <p className="font-rpg text-2xl font-semibold leading-tight text-[#e6c57c]">
+      <p className="font-display text-sm font-semibold text-champagne">{name}</p>
+      <p className="font-display text-2xl font-semibold leading-tight text-champagne">
         {roll ? total(roll) : "–"}
         {roll && (
           <span className="sr-only">
@@ -117,7 +117,7 @@ function Score({ name, roll, wins }: { name: string; roll: Pair | null; wins: nu
           <span
             key={i}
             aria-hidden
-            className={`h-2.5 w-2.5 rotate-45 border border-[#c8a45c] ${i < wins ? "bg-[#e6c57c]" : ""}`}
+            className={`h-2.5 w-2.5 rotate-45 border border-burnt ${i < wins ? "bg-champagne" : ""}`}
           />
         ))}
       </p>
@@ -150,7 +150,7 @@ function RunesHud({ game }: { game: RuneMemoryGame }) {
             type="button"
             aria-disabled={game.phase !== "input"}
             onClick={() => game.press(i)}
-            className="sr-only text-xs text-[#f6e7c8] focus-visible:not-sr-only focus-visible:rounded focus-visible:px-2 focus-visible:py-1 focus-visible:outline-2 focus-visible:outline-[#e6c57c]"
+            className="sr-only text-xs text-champagne focus-visible:not-sr-only focus-visible:rounded focus-visible:px-2 focus-visible:py-1 focus-visible:outline-2 focus-visible:outline-champagne"
           >
             {name}
           </button>
@@ -162,16 +162,16 @@ function RunesHud({ game }: { game: RuneMemoryGame }) {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <p className="flex-1 text-center text-xs text-[#d9c39a]">
+    <p className="flex-1 text-center text-xs text-sand">
       {label}
-      <span className="font-rpg block text-2xl font-semibold leading-tight text-[#f6e7c8]">{value}</span>
+      <span className="font-display block text-2xl font-semibold leading-tight text-champagne">{value}</span>
     </p>
   );
 }
 
 function Status({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="mt-2 text-center text-sm text-stone-200">
+    <p role="status" className="mt-2 text-center text-sm text-ivory">
       {children}
     </p>
   );

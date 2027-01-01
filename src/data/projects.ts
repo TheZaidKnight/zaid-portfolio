@@ -7,14 +7,12 @@ export interface Project {
   description: string;
   bullets: string[];
   tags: string[];
-  tagColors: ("cyan" | "violet" | "default")[];
   /** Public repository. Leave unset for closed-source projects. */
   repoUrl?: string;
   /** The project's public website. */
   liveUrl?: string;
   /** Screenshot under public/, such as /projects/docintel.png. A styled cover shows until the file exists. */
   image?: string;
-  accentColor: "cyan" | "violet";
 }
 
 export const projects: Project[] = [
@@ -31,10 +29,8 @@ export const projects: Project[] = [
       "Deployed custom asynchronous FastAPI endpoints inside Docker, achieving >90% risk detection accuracy",
     ],
     tags: ["LangGraph", "Python", "FastAPI", "React", "Qdrant", "Docker"],
-    tagColors: ["violet", "default", "cyan", "cyan", "violet", "default"],
     repoUrl: "https://github.com/TheZaidKnight/DocIntel.git",
     image: "/projects/docintel.png",
-    accentColor: "cyan",
   },
   {
     id: "dentalos",
@@ -49,10 +45,8 @@ export const projects: Project[] = [
       "Designed and optimized normalized relational schemas in PostgreSQL, ensuring high database throughput and consistency",
     ],
     tags: ["Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs"],
-    tagColors: ["cyan", "cyan", "default", "violet", "default"],
     liveUrl: "https://thedentalos.com/",
     image: "/projects/dentalos.png",
-    accentColor: "violet",
   },
   {
     id: "nexus-crm",
@@ -66,9 +60,7 @@ export const projects: Project[] = [
       "Covered the app with Jest unit tests and Playwright E2E tests, with GitHub Actions running lint, unit tests, and production builds",
     ],
     tags: ["Next.js", "Supabase", "TensorFlow", "TypeScript", "Flask", "Playwright"],
-    tagColors: ["cyan", "violet", "violet", "cyan", "default", "default"],
     repoUrl: "https://github.com/TheZaidKnight/crm-ai-dashboard.git",
     image: "/projects/nexus-crm.png",
-    accentColor: "cyan",
   },
 ];

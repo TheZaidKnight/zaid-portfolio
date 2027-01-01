@@ -1,5 +1,5 @@
 export type HotspotId = "about" | "projects" | "experience" | "contact";
-/** Anything the camera can focus on, including the unlabelled campfire Easter egg. */
+/** Anything the camera can focus on, including the campfire and its games. */
 export type FocusId = HotspotId | "campfire";
 /** The games played beside the campfire. */
 export type FiresideGame = "dice" | "runes";
@@ -110,6 +110,12 @@ export const TRAY = {
 };
 
 export const CAMPFIRE = {
+  title: "Hearth & Dice",
+  subtitle: "Mini-Games",
+  color: "#ff9a3c",
+  labelHeight: 2.15,
+  /** Just outside the stones. */
+  ringRadius: 1.06,
   position: FIRE,
   rotationY: FIRE_FACING,
   hitbox: [2, 1.7, 2] as Vec3,

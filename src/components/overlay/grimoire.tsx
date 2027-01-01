@@ -7,11 +7,11 @@ function Corner({ className }: { className: string }) {
     <svg
       aria-hidden
       viewBox="0 0 32 32"
-      className={`pointer-events-none absolute z-10 h-7 w-7 fill-none stroke-[#c8a45c] ${className}`}
+      className={`pointer-events-none absolute z-10 h-7 w-7 fill-none stroke-burnt ${className}`}
     >
       <path d="M2 30V9Q2 2 9 2H30" strokeWidth="1.5" />
       <path d="M7 22V13Q7 7 13 7H22" strokeWidth="1" opacity="0.7" />
-      <path d="M11 8.5 13.5 11 11 13.5 8.5 11Z" className="fill-[#c8a45c]" stroke="none" />
+      <path d="M11 8.5 13.5 11 11 13.5 8.5 11Z" className="fill-burnt" stroke="none" />
     </svg>
   );
 }
@@ -21,7 +21,7 @@ export function GrimoireOrnaments() {
     <>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-[5px] z-10 rounded-[3px] border border-[#c8a45c]/35"
+        className="pointer-events-none absolute inset-[5px] z-10 rounded-[3px] border border-burnt/35"
       />
       <Corner className="left-0.5 top-0.5" />
       <Corner className="right-0.5 top-0.5 -scale-x-100" />
@@ -48,10 +48,10 @@ export function RuneList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2.5">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-sm leading-relaxed text-stone-200">
+        <li key={item} className="flex gap-3 text-sm leading-relaxed text-ivory">
           <svg aria-hidden viewBox="0 0 12 12" className="mt-1.5 h-3 w-3 shrink-0">
-            <path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="none" stroke="#c8a45c" />
-            <path d="M6 3.6 8.4 6 6 8.4 3.6 6Z" fill="#e6c57c" />
+            <path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="none" className="stroke-burnt" />
+            <path d="M6 3.6 8.4 6 6 8.4 3.6 6Z" className="fill-champagne" />
           </svg>
           {item}
         </li>
@@ -66,7 +66,7 @@ export function BronzeTags({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="rounded-[4px] border border-[#b0804a]/60 bg-gradient-to-b from-[#57402a] to-[#33241a] px-2 py-0.5 text-xs font-medium text-[#f7e3c4] shadow-[inset_0_1px_0_rgba(255,220,170,0.2)]"
+          className="rounded-[4px] border border-burnt/60 bg-gradient-to-b from-mocha to-[#49371f] px-2 py-0.5 text-xs font-medium text-champagne shadow-[inset_0_1px_0_rgba(255,220,170,0.2)]"
         >
           {item}
         </li>
@@ -91,10 +91,10 @@ export function GrimoireTabs({ label, tabs, selected, onSelect }: TabsProps) {
           type="button"
           aria-pressed={tab.id === selected}
           onClick={() => onSelect(tab.id)}
-          className={`min-w-0 flex-1 rounded-[4px] border px-2 py-2 text-xs font-medium leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-[#e6c57c] ${
+          className={`min-w-0 flex-1 rounded-[4px] border px-2 py-2 text-xs font-medium leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-champagne ${
             tab.id === selected
-              ? "border-[#e6c57c] bg-[#c8a45c] text-[#1b140c]"
-              : "border-[#c8a45c]/35 text-[#e9d6ae] hover:border-[#c8a45c]/80 hover:bg-[#c8a45c]/10"
+              ? "border-champagne bg-burnt text-espresso"
+              : "border-burnt/35 text-sand hover:border-burnt/80 hover:bg-burnt/10"
           }`}
         >
           {tab.label}
@@ -118,7 +118,7 @@ export function GrimoireButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="rounded-[4px] border border-[#e6c57c] bg-gradient-to-b from-[#d8b56c] to-[#b38a43] px-6 py-2.5 text-sm font-semibold text-[#1b140c] transition-[filter,opacity] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e6c57c] disabled:opacity-50"
+      className="rounded-[4px] border border-champagne bg-gradient-to-b from-burnt-bright to-burnt px-6 py-2.5 text-sm font-semibold text-espresso transition-[filter,opacity] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:opacity-50"
     >
       {children}
     </button>

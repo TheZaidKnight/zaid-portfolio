@@ -128,10 +128,10 @@ function Notice({ project, slot, open, enabled, onOpen }: NoticeProps) {
           zIndexRange={[30, 30]}
           style={{ pointerEvents: "none" }}
         >
-          <div className="w-60 rounded-md border border-[#c8a45c]/60 bg-[#17130f]/95 p-3 text-left shadow-xl shadow-black/50">
-            <p className="font-rpg text-sm font-semibold text-[#f6e7c8]">{project.title}</p>
-            <p className="mt-0.5 text-xs text-[#d9c39a]">{project.tagline}</p>
-            <p className="mt-2 text-xs text-stone-300">{project.tags.slice(0, 3).join(" · ")}</p>
+          <div className="w-60 rounded-md border border-burnt/60 bg-espresso/95 p-3 text-left shadow-xl shadow-black/50">
+            <p className="font-display text-sm font-semibold text-champagne">{project.title}</p>
+            <p className="mt-0.5 text-xs text-sand">{project.tagline}</p>
+            <p className="mt-2 text-xs text-sand">{project.tags.slice(0, 3).join(" · ")}</p>
           </div>
         </Html>
       )}

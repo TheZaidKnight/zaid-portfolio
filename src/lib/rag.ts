@@ -17,7 +17,7 @@ export const CHUNKS: Chunk[] = [
   {
     id: "overview",
     title: `About ${profile.name}`,
-    text: `${profile.name} (${profile.handle}). Roles: ${profile.roles.join(", ")}. ${profile.availability}. ${profile.bio}`,
+    text: `${profile.name} (${profile.handle}). Roles: ${profile.roles.join(", ")}. Core tools: ${profile.coreStack.join(", ")}. ${profile.availability}. ${profile.bio}`,
     keywords: "who summary introduction background overview strengths hire",
   },
   {

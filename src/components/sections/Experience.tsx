@@ -1,135 +1,107 @@
 "use client";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Code2, BrainCircuit, ShieldCheck, ChevronRight } from "lucide-react";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Badge from "@/components/ui/Badge";
-import { education, experience, focuses as focusAreas, stats } from "@/data/profile";
-
-const focusIcons = { mern: Code2, ai: BrainCircuit, qa: ShieldCheck };
-const focuses = focusAreas.map((focus, i) => ({
-  ...focus,
-  icon: focusIcons[focus.id],
-  delay: i * 0.1,
-}));
+import { certifications, education, experience, stats } from "@/data/profile";
+import { SPRING, reveal } from "@/lib/motion";
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-28">
-      {/* Section glow */}
-      <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[var(--cyan)]/20 to-transparent" />
+    <section id="experience" className="relative py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading label="Career" title="Experience" />
 
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          label="Expertise"
-          title="What I Build"
-          subtitle="Three pillars that define how I engineer — from database to deployment, with intelligence woven in."
-        />
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {focuses.map(({ icon: Icon, title, description, skills, accent, delay }) => (
-            <GlassCard key={title} glowColor={accent} delay={delay} className="flex flex-col gap-5">
-              {/* Icon */}
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-300 ${
-                  accent === "cyan"
-                    ? "border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--cyan)]"
-                    : "border-violet-500/30 bg-violet-500/10 text-violet-400"
-                }`}
-              >
-                <Icon size={22} />
-              </div>
-
-              {/* Title */}
-              <div>
-                <h3 className="text-xl font-bold text-[var(--text-primary)]">{title}</h3>
-                <div
-                  className={`mt-2 h-0.5 w-8 rounded-full ${
-                    accent === "cyan"
-                      ? "bg-gradient-to-r from-[var(--cyan)] to-[var(--cyan)]/0"
-                      : "bg-gradient-to-r from-violet-500 to-violet-500/0"
-                  }`}
-                />
-              </div>
-
-              {/* Description */}
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>
-
-              {/* Skills */}
-              <div className="mt-auto flex flex-wrap gap-2">
-                {skills.map((s) => (
-                  <Badge key={s} color={accent === "cyan" ? "cyan" : "violet"}>
-                    {s}
-                  </Badge>
-                ))}
-              </div>
-
-              {/* Footer hint */}
-              <div
-                className={`flex items-center gap-1 text-xs font-medium ${
-                  accent === "cyan" ? "text-[var(--cyan)]" : "text-violet-400"
-                }`}
-              >
-                <ChevronRight size={12} />
-                <span>See related projects below</span>
-              </div>
-            </GlassCard>
-          ))}
-        </div>
-
-        {/* Work history and education */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          <GlassCard glowColor="cyan" className="flex flex-col gap-8 lg:col-span-2">
-            <h3 className="text-xl font-bold text-[var(--text-primary)]">Experience</h3>
-            {experience.map(({ role, organization, location, period, highlights }) => (
-              <div key={`${organization}-${role}`}>
-                <h4 className="font-semibold text-[var(--text-primary)]">
-                  {role}, <span className="text-[var(--cyan)]">{organization}</span>
-                </h4>
-                <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
-                  {period} · {location}
-                </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[var(--text-secondary)] marker:text-[var(--cyan)]">
-                  {highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </GlassCard>
-          <GlassCard glowColor="violet" className="flex flex-col gap-8">
-            <h3 className="text-xl font-bold text-[var(--text-primary)]">Education</h3>
-            {education.map(({ institution, qualification, location, period }) => (
-              <div key={institution}>
-                <h4 className="font-semibold text-[var(--text-primary)]">{qualification}</h4>
-                <p className="mt-1 text-sm text-violet-400">{institution}</p>
-                <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
-                  {period} · {location}
-                </p>
-              </div>
-            ))}
-          </GlassCard>
-        </div>
-
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4"
-        >
-          {stats.map(({ value, label }) => (
-            <div
-              key={label}
-              className="glass rounded-xl p-5 text-center glass-hover hover:border-[var(--cyan)]/20 transition-all duration-300"
-            >
-              <p className="text-2xl font-black gradient-text">{value}</p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{label}</p>
+        <div className="grid gap-7 lg:grid-cols-3">
+          <GlassCard className="lg:col-span-2">
+            <h3 className="font-display mb-7 text-2xl font-semibold text-champagne">Work</h3>
+            <div className="space-y-9">
+              {experience.map(({ role, organization, location, period, highlights }, i) => (
+                <Entry
+                  key={`${organization}-${role}`}
+                  delay={0.15 + i * 0.12}
+                  period={period}
+                  title={role}
+                  place={`${organization}, ${location}`}
+                >
+                  <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-ivory marker:text-burnt-bright">
+                    {highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </Entry>
+              ))}
             </div>
+          </GlassCard>
+
+          <GlassCard delay={0.12}>
+            <h3 className="font-display mb-7 text-2xl font-semibold text-champagne">Education</h3>
+            <div className="space-y-9">
+              {education.map(({ institution, qualification, location, period }, i) => (
+                <Entry
+                  key={institution}
+                  delay={0.25 + i * 0.12}
+                  period={period}
+                  title={qualification}
+                  place={`${institution}, ${location}`}
+                />
+              ))}
+            </div>
+            {certifications.length > 0 && (
+              <>
+                <h3 className="font-display mb-7 mt-10 text-2xl font-semibold text-champagne">Certifications</h3>
+                <div className="space-y-9">
+                  {certifications.map(({ title, issuer, year }, i) => (
+                    <Entry key={title} delay={i * 0.12} period={year} title={title} place={issuer} />
+                  ))}
+                </div>
+              </>
+            )}
+          </GlassCard>
+        </div>
+
+        <dl className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {stats.map(({ value, label }, i) => (
+            <motion.div
+              key={label}
+              {...reveal(i * 0.08, 30)}
+              whileHover={{ y: -4 }}
+              transition={SPRING}
+              className="gold-edge flex flex-col-reverse justify-end rounded-lg border border-mocha bg-espresso-raised p-5 text-center"
+            >
+              <dt className="mt-1 text-sm text-sand">{label}</dt>
+              <dd className="font-display gold-text text-xl font-semibold sm:text-2xl">{value}</dd>
+            </motion.div>
           ))}
-        </motion.div>
+        </dl>
       </div>
     </section>
+  );
+}
+
+interface EntryProps {
+  delay: number;
+  period: string;
+  title: string;
+  place: string;
+  children?: ReactNode;
+}
+
+/** One job or qualification on the timeline. Its marker lights up on hover. */
+function Entry({ delay, period, title, place, children }: EntryProps) {
+  return (
+    <motion.div
+      {...reveal(delay, 24)}
+      className="group/entry relative border-l border-mocha pl-6 transition-colors duration-300 hover:border-burnt"
+    >
+      <span
+        aria-hidden
+        className="absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 border border-burnt-bright bg-espresso transition duration-300 group-hover/entry:scale-125 group-hover/entry:bg-burnt-bright group-hover/entry:shadow-[0_0_12px_rgba(219,143,66,0.9)]"
+      />
+      <p className="text-sm text-sand">{period}</p>
+      <h4 className="mt-0.5 text-lg font-semibold text-ivory">{title}</h4>
+      <p className="text-champagne">{place}</p>
+      {children}
+    </motion.div>
   );
 }

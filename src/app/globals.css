@@ -1,172 +1,124 @@
 /* ── Google Fonts must be first ── */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 
-/* ── Design Tokens ── */
-:root {
-  --bg: #080b14;
-  --surface: #0f1320;
-  --surface-2: #141826;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-active: rgba(0, 212, 255, 0.35);
+/*
+ * ── Palette and type ──
+ * Shared by the landing page, the 2D portfolio and the Sanctum's panels.
+ * Burnt amber is only readable on the espresso shades. On mocha, use ivory,
+ * champagne or sand for text, and put espresso text on burnt amber buttons.
+ */
+@theme static {
+  --color-espresso: #1e1711;
+  --color-espresso-raised: #2a2018;
+  --color-mocha: #5b4632;
+  --color-champagne: #f4d9a0;
+  --color-burnt: #c8792c;
+  --color-burnt-bright: #db8f42;
+  --color-ivory: #f5ede0;
+  --color-sand: #d3c4ad;
 
-  --cyan: #00d4ff;
-  --cyan-dim: rgba(0, 212, 255, 0.15);
-  --cyan-glow: rgba(0, 212, 255, 0.4);
-  --violet: #7c3aed;
-  --violet-dim: rgba(124, 58, 237, 0.15);
-  --violet-glow: rgba(124, 58, 237, 0.4);
-
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
-
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
-
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-}
-
-/* ── Tailwind Theme Extension (v4 CSS-first) ── */
-@theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text-primary);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-cyan: var(--cyan);
-  --color-violet: var(--violet);
-  --color-muted: var(--text-secondary);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-mono);
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-  }
-
-  @keyframes glow-pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  @keyframes slide-up {
-    from { opacity: 0; transform: translateY(32px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  @keyframes typing-dot {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-    30% { transform: translateY(-6px); opacity: 1; }
-  }
-}
-
-/* ── Base Reset ── */
-/* Layered so Tailwind v4 spacing utilities can override it. */
-@layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Keeps section headings clear of the fixed navigation bar. */
+  scroll-padding-top: 4rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  background-color: var(--color-espresso);
+  color: var(--color-ivory);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* ── Custom Scrollbar ── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--cyan), var(--violet));
-  border-radius: 3px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
-::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
 
-/* ── Selection ── */
 ::selection {
-  background: var(--cyan-dim);
-  color: var(--cyan);
+  background: var(--color-burnt);
+  color: var(--color-espresso);
 }
 
-/* ── Utility Classes ── */
-.gradient-text {
-  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+/* ── Warm accents ── */
+.gold-text {
+  background: linear-gradient(100deg, var(--color-champagne) 0%, var(--color-burnt-bright) 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 }
 
-.glass {
-  background: rgba(15, 19, 32, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
+/* A fine gold line and a low amber glow, for cards under the pointer or holding keyboard focus. */
+.gold-edge {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.gold-edge:hover,
+.gold-edge:focus-within {
+  border-color: rgba(244, 217, 160, 0.75);
+  box-shadow: 0 0 0 1px rgba(244, 217, 160, 0.2), 0 18px 50px -18px rgba(200, 121, 44, 0.55);
 }
 
-.glass-hover {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+/* A slow ember glow that marks the Sanctum button until someone points at it. */
+.ember-pulse:not(:hover) { animation: ember-pulse 3.6s ease-in-out infinite; }
+@keyframes ember-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(219, 143, 66, 0); }
+  50% { box-shadow: 0 0 26px -2px rgba(219, 143, 66, 0.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ember-pulse:not(:hover) { animation: none; }
 }
 
-.glass-hover:hover {
-  border-color: var(--border-active);
-  box-shadow: 0 0 30px var(--cyan-dim), inset 0 0 30px rgba(0, 212, 255, 0.02);
+/* ── The living picture of the Sanctum on the landing page ── */
+.preview-drift { animation: preview-drift 26s ease-in-out infinite alternate; }
+@keyframes preview-drift {
+  0% { transform: scale(1.05) translate(1.5%, 1%); }
+  50% { transform: scale(1.14) translate(-2%, -2%); }
+  100% { transform: scale(1.09) translate(2%, -1%); }
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px rgba(0, 212, 255, 0.1);
+.preview-shimmer { animation: preview-shimmer 7s ease-in-out infinite alternate; }
+@keyframes preview-shimmer {
+  0% { transform: translate(-18%, 24%) scale(0.9); opacity: 0.35; }
+  45% { opacity: 0.75; }
+  60% { opacity: 0.5; }
+  100% { transform: translate(14%, 12%) scale(1.1); opacity: 0.8; }
 }
 
-.glow-violet {
-  box-shadow: 0 0 20px var(--violet-glow), 0 0 60px rgba(124, 58, 237, 0.1);
+.preview-ember { opacity: 0; animation: preview-ember linear infinite; }
+@keyframes preview-ember {
+  0% { transform: translate(0, 4%); opacity: 0; }
+  12% { opacity: 0.95; }
+  50% { transform: translate(var(--sway), -45%); }
+  75% { opacity: 0.6; }
+  100% { transform: translate(0, -92%); opacity: 0; }
 }
 
-/* ── Orb decorations ── */
-.orb {
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  position: absolute;
+@media (prefers-reduced-motion: reduce) {
+  .preview-drift, .preview-shimmer, .preview-ember { animation: none; }
+  .preview-shimmer { opacity: 0.4; }
 }
 
-/* ── Typing animation for chat ── */
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-espresso); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-mocha);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-burnt); }
+.grimoire-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Waiting dots in the chat ── */
 @keyframes typing-dot {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
   30% { transform: translateY(-6px); opacity: 1; }
 }
 
-/* ── 3D Sanctum display type ── */
-.font-rpg {
-  font-family: "Cinzel", Georgia, serif;
-}
-
-.grimoire-scroll::-webkit-scrollbar-track { background: transparent; }
-.grimoire-scroll::-webkit-scrollbar-thumb { background: rgba(200, 164, 92, 0.6); }
-.grimoire-scroll::-webkit-scrollbar-thumb:hover { background: #c8a45c; }
+@page { margin: 14mm; }

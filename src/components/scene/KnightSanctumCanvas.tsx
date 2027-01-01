@@ -106,11 +106,12 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
   const sceneFocus = siege.active ? "campfire" : focus;
   const dueling = playing && game === "dice";
   const innkeeperSpot = dueling ? INNKEEPER.tray : INNKEEPER.fire;
+  const page = useRef<HTMLElement>(null);
   const markReady = useCallback(() => setReady(true), []);
 
   return (
     <SceneErrorBoundary fallback={<SceneUnavailable onExit={onExit} />}>
-      <main className="fixed inset-0 overflow-hidden bg-[#0b1020]">
+      <main ref={page} className="fixed inset-0 overflow-hidden bg-[#0b1020]">
         <h1 className="sr-only">
           {profile.name}, {profile.roles.join(", ")}
         </h1>
@@ -174,6 +175,8 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
               focus={sceneFocus}
               hovered={hovered}
               labels={labels}
+              page={page}
+              reducedMotion={reducedMotion}
               onHover={setHovered}
               onSelect={select}
             />
@@ -215,8 +218,8 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
             siege.active ? "hidden" : focus ? "max-sm:hidden" : ""
           }`}
         >
-          <p className="font-rpg text-lg font-semibold text-amber-50 sm:text-xl">{profile.handle}</p>
-          <p className="text-xs text-slate-300 sm:text-sm">{profile.roles[0]}</p>
+          <p className="font-display text-lg font-semibold text-champagne sm:text-xl">{profile.handle}</p>
+          <p className="text-xs text-sand sm:text-sm">{profile.roles[0]}</p>
         </div>
 
         <div
@@ -226,7 +229,7 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
         >
           <CameraResetButton onReset={reset} />
           {!focus && (
-            <p className="pointer-events-none text-xs text-slate-300">
+            <p className="pointer-events-none text-xs text-sand">
               Drag to look around. Select a relic to inspect it.
             </p>
           )}
@@ -297,16 +300,16 @@ class SceneErrorBoundary extends Component<
 function SceneUnavailable({ onExit }: { onExit: () => void }) {
   return (
     <main className="fixed inset-0 flex flex-col items-center justify-center gap-5 bg-[#0b1020] px-6 text-center">
-      <h1 className="font-rpg text-2xl text-amber-50">The Sanctum can’t open here</h1>
-      <p className="max-w-md text-sm text-slate-300">
-        This browser couldn’t start 3D graphics. The Quick View has all the same information.
+      <h1 className="font-display text-2xl text-champagne">The Sanctum can’t open here</h1>
+      <p className="max-w-md text-sm text-sand">
+        This browser couldn’t start 3D graphics. The portfolio page has all the same information.
       </p>
       <button
         type="button"
         onClick={onExit}
-        className="rounded-lg bg-amber-300 px-5 py-2.5 text-sm font-semibold text-[#1a130a] hover:bg-amber-200"
+        className="rounded-lg bg-burnt px-5 py-2.5 text-sm font-semibold text-espresso hover:bg-burnt-bright"
       >
-        Open 2D Quick View
+        Back to portfolio
       </button>
     </main>
   );

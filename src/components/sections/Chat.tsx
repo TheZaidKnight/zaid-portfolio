@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, Sparkles, RefreshCw } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
+import { reveal } from "@/lib/motion";
 
 interface Message {
   id: string;
@@ -81,7 +82,7 @@ function RichText({ text }: { text: string }) {
         href={isEmail ? `mailto:${part}` : part}
         target={isEmail ? undefined : "_blank"}
         rel="noopener noreferrer"
-        className="break-words text-[var(--cyan)] underline underline-offset-2"
+        className="break-words text-champagne underline underline-offset-2"
       >
         {part}
       </a>
@@ -95,7 +96,7 @@ function TypingIndicator() {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="h-2 w-2 rounded-full bg-[var(--cyan)]/60"
+          className="h-2 w-2 rounded-full bg-burnt/60"
           style={{ animation: `typing-dot 1.2s ease-in-out ${i * 0.2}s infinite` }}
         />
       ))}
@@ -170,61 +171,51 @@ export default function Chat() {
   const waiting = isTyping && messages.at(-1)?.role === "user";
 
   return (
-    <section id="chat" className="relative py-28">
-      {/* Background accent */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute left-0 bottom-1/4 h-[500px] w-[500px] opacity-5 rounded-full"
-          style={{
-            background: "radial-gradient(circle, var(--cyan) 0%, transparent 70%)",
-            filter: "blur(60px)",
-          }}
-        />
-      </div>
-
-      <div className="mx-auto max-w-4xl px-6">
+    <section id="chat" className="relative overflow-hidden py-20 lg:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto h-[46rem] max-w-5xl bg-[radial-gradient(closest-side,rgba(200,121,44,0.16),transparent)]"
+      />
+      <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
         <SectionHeading
-          label="AI Assistant"
-          title="Chat with My Portfolio"
+          label="AI assistant"
+          title="Ask the assistant"
           subtitle="Ask anything about my skills, projects, or availability. Answers are generated from the data on this site."
           center
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="glass rounded-2xl overflow-hidden border border-[var(--border)] shadow-[0_0_80px_rgba(0,212,255,0.04)]"
+          {...reveal()}
+          className="gold-edge overflow-hidden rounded-lg border border-mocha bg-espresso-raised"
         >
           {/* Chat Header */}
-          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-2)]/50 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-mocha bg-mocha/40 px-6 py-4">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--cyan)]/20 to-[var(--violet)]/20 border border-[var(--cyan)]/30">
-                <Bot size={18} className="text-[var(--cyan)]" />
-                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface)] bg-emerald-400" />
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-burnt/60 bg-burnt/15">
+                <Bot size={18} className="text-champagne" />
+                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-espresso-raised bg-emerald-400" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[var(--text-primary)]">Portfolio AI</p>
+                <p className="text-sm font-semibold text-ivory">Portfolio AI</p>
                 <div className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <p className="font-mono text-[10px] text-[var(--text-muted)]">RAG over this portfolio · Gemini</p>
+                  <p className="text-xs text-sand">RAG over this portfolio · Gemini</p>
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cyan)]/20 bg-[var(--cyan)]/8 px-2.5 py-1 font-mono text-[10px] text-[var(--cyan)]">
-                <Sparkles size={10} />
-                AI READY
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-burnt/50 bg-burnt/10 px-2.5 py-1 text-xs text-champagne max-sm:hidden">
+                <Sparkles size={12} aria-hidden className="text-burnt-bright" />
+                AI ready
               </span>
               <button
                 suppressHydrationWarning
                 onClick={handleReset}
                 title="Reset conversation"
                 aria-label="Reset conversation"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-active)] transition-all duration-200"
+                className="group/reset flex h-9 w-9 items-center justify-center rounded-lg border border-mocha text-sand transition duration-200 hover:border-burnt-bright hover:text-champagne focus-visible:outline-2 focus-visible:outline-champagne active:scale-90"
               >
-                <RefreshCw size={14} />
+                <RefreshCw size={14} className="transition-transform duration-500 group-hover/reset:rotate-180" />
               </button>
             </div>
           </div>
@@ -234,7 +225,7 @@ export default function Chat() {
             ref={listRef}
             role="log"
             aria-busy={isTyping}
-            className="flex h-[420px] flex-col gap-4 overflow-y-auto p-6 scrollbar-thin [scrollbar-color:var(--text-muted)_transparent]"
+            className="flex h-[420px] flex-col gap-4 overflow-y-auto p-6 scrollbar-thin [scrollbar-color:var(--color-mocha)_transparent]"
           >
             <AnimatePresence initial={false}>
               {messages.map((msg) => (
@@ -249,8 +240,8 @@ export default function Chat() {
                   <div
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs ${
                       msg.role === "assistant"
-                        ? "border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--cyan)]"
-                        : "border-violet-500/30 bg-violet-500/10 text-violet-400"
+                        ? "border-burnt/30 bg-burnt/10 text-champagne"
+                        : "border-champagne/40 bg-mocha text-champagne"
                     }`}
                   >
                     {msg.role === "assistant" ? <Bot size={14} /> : <User size={14} />}
@@ -260,8 +251,8 @@ export default function Chat() {
                   <div
                     className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       msg.role === "assistant"
-                        ? "rounded-bl-sm bg-[var(--surface-2)] text-[var(--text-primary)] border border-[var(--border)]"
-                        : "rounded-br-sm bg-gradient-to-br from-[var(--cyan)]/20 to-[var(--violet)]/20 border border-[var(--cyan)]/25 text-[var(--text-primary)]"
+                        ? "rounded-bl-sm bg-espresso text-ivory border border-mocha"
+                        : "rounded-br-sm border border-burnt/40 bg-mocha text-ivory"
                     }`}
                   >
                     <div className="whitespace-pre-line">
@@ -269,8 +260,8 @@ export default function Chat() {
                     </div>
                     <p
                       suppressHydrationWarning
-                      className={`mt-1.5 font-mono text-[10px] ${
-                        msg.role === "assistant" ? "text-[var(--text-muted)]" : "text-[var(--cyan)]/50 text-right"
+                      className={`mt-1.5 text-xs ${
+                        msg.role === "assistant" ? "text-sand" : "text-sand text-right"
                       }`}
                     >
                       {msg.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -289,10 +280,10 @@ export default function Chat() {
                   exit={{ opacity: 0, y: 12 }}
                   className="flex items-end gap-3"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--cyan)]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-burnt/30 bg-burnt/10 text-champagne">
                     <Bot size={14} />
                   </div>
-                  <div className="rounded-2xl rounded-bl-sm bg-[var(--surface-2)] border border-[var(--border)]">
+                  <div className="rounded-2xl rounded-bl-sm bg-espresso border border-mocha">
                     <TypingIndicator />
                   </div>
                 </motion.div>
@@ -302,8 +293,8 @@ export default function Chat() {
 
           {/* Suggested Questions */}
           {messages.length <= 1 && (
-            <div className="border-t border-[var(--border)] px-6 py-3">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="border-t border-mocha px-6 py-3">
+              <p className="mb-2 text-xs text-sand">
                 Suggested
               </p>
               <div className="flex flex-wrap gap-2">
@@ -312,7 +303,7 @@ export default function Chat() {
                     suppressHydrationWarning
                     key={q}
                     onClick={() => sendMessage(q)}
-                    className="rounded-full border border-[var(--border)] bg-white/3 px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--cyan)] transition-all duration-200"
+                    className="rounded-full border border-mocha bg-espresso px-3 py-1.5 text-[13px] text-sand transition duration-200 hover:-translate-y-0.5 hover:border-burnt-bright hover:bg-burnt/15 hover:text-champagne hover:shadow-[0_6px_18px_-8px_rgba(219,143,66,0.8)] focus-visible:outline-2 focus-visible:outline-champagne active:scale-95 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:rotate-none"
                   >
                     {q}
                   </button>
@@ -324,9 +315,9 @@ export default function Chat() {
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-[var(--border)] bg-[var(--surface-2)]/30 p-4"
+            className="border-t border-mocha bg-mocha/20 p-4"
           >
-            <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 focus-within:border-[var(--border-active)] focus-within:shadow-[0_0_20px_var(--cyan-dim)] transition-all duration-300">
+            <div className="flex items-center gap-3 rounded-xl border border-mocha bg-espresso px-4 py-3 transition-[border-color,box-shadow] duration-300 hover:border-burnt/70 focus-within:border-burnt-bright focus-within:shadow-[0_0_22px_-4px_rgba(219,143,66,0.6)]">
               <input
                 suppressHydrationWarning
                 ref={inputRef}
@@ -337,23 +328,23 @@ export default function Chat() {
                 aria-label="Your question"
                 placeholder="Ask about skills, projects, availability…"
                 disabled={isTyping}
-                className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none disabled:opacity-50"
+                className="flex-1 bg-transparent text-sm text-ivory placeholder:text-sand outline-none disabled:opacity-50"
               />
               <button
                 suppressHydrationWarning
                 type="submit"
                 aria-label="Send"
                 disabled={!input.trim() || isTyping}
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 focus-visible:outline-2 focus-visible:outline-champagne ${
                   input.trim() && !isTyping
-                    ? "bg-gradient-to-br from-[var(--cyan)] to-[var(--violet)] text-white shadow-[0_0_16px_var(--cyan-glow)] hover:scale-105"
-                    : "border border-[var(--border)] text-[var(--text-muted)] cursor-not-allowed"
+                    ? "bg-burnt text-espresso shadow-[0_0_16px_-2px_rgba(219,143,66,0.7)] hover:scale-110 hover:bg-burnt-bright active:scale-90"
+                    : "border border-mocha text-sand cursor-not-allowed"
                 }`}
               >
                 <Send size={14} />
               </button>
             </div>
-            <p className="mt-2 text-center font-mono text-[10px] text-[var(--text-muted)]">
+            <p className="mt-2 text-center text-xs text-sand">
               AI answers can contain mistakes. Please check important details with Zaid.
             </p>
           </form>

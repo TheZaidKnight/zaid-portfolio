@@ -125,7 +125,7 @@ export function CameraResetButton({ onReset }: { onReset: () => void }) {
     <button
       type="button"
       onClick={onReset}
-      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-amber-200/25 bg-[#12100d]/80 px-4 py-2.5 text-xs font-medium text-amber-100 backdrop-blur-md transition-colors hover:border-amber-200/60 hover:bg-[#1d1812]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-champagne/25 bg-espresso/80 px-4 py-2.5 text-xs font-medium text-champagne backdrop-blur-md transition-colors hover:border-champagne/60 hover:bg-espresso-raised/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
     >
       <RotateCcw size={14} aria-hidden />
       Reset view

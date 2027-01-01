@@ -3,22 +3,10 @@ import { useState } from "react";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
 
-const THEMES = {
-  modern: {
-    frame: "bg-gradient-to-br from-[var(--surface-2)] to-[var(--surface)] text-[var(--text-secondary)]",
-    title: "font-bold text-[var(--text-primary)]",
-    line: "rgba(255,255,255,0.05)",
-  },
-  grimoire: {
-    frame: "bg-gradient-to-br from-[#2b2118] to-[#17130f] text-[#d9c39a]",
-    title: "font-rpg font-semibold text-[#f6e7c8]",
-    line: "rgba(200,164,92,0.09)",
-  },
-};
+const LINE = "rgba(244,217,160,0.07)";
 
 interface ProjectImageProps {
   project: Project;
-  theme: keyof typeof THEMES;
   sizes: string;
 }
 
@@ -26,24 +14,23 @@ interface ProjectImageProps {
  * Project screenshot that fills its (positioned) parent. A titled cover sits
  * underneath and stays visible while `image` is unset, missing or loading.
  */
-export default function ProjectImage({ project, theme, sizes }: ProjectImageProps) {
+export default function ProjectImage({ project, sizes }: ProjectImageProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "missing">("loading");
-  const { frame, title, line } = THEMES[theme];
 
   return (
     <>
       <div
         aria-hidden
-        className={`absolute inset-0 flex flex-col items-center justify-center gap-1 px-6 text-center ${frame}`}
+        className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-espresso-raised to-espresso px-6 text-center text-sand"
       >
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(${LINE} 1px, transparent 1px), linear-gradient(90deg, ${LINE} 1px, transparent 1px)`,
             backgroundSize: "28px 28px",
           }}
         />
-        <p className={`relative text-xl ${title}`}>{project.title}</p>
+        <p className="font-display relative text-xl font-semibold text-champagne">{project.title}</p>
         <p className="relative text-xs">{project.tags.slice(0, 3).join(" · ")}</p>
       </div>
       {project.image && status !== "missing" && (
