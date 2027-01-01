@@ -1,9 +1,9 @@
 import type { ComponentType } from "react";
 import type { HotspotId } from "../hotspots";
-import HallOfDeeds from "./HallOfDeeds";
+import WarBanner from "./WarBanner";
 import NoticeBoard from "./NoticeBoard";
 import Oathblade from "./Oathblade";
-import SendingStone from "./SendingStone";
+import Crystal from "./Crystal";
 
 export interface RelicProps {
   /** The relic is hovered or focused, so it should look brighter. */
@@ -29,6 +29,6 @@ export interface RelicProps {
 export const RELICS: Record<HotspotId, ComponentType<RelicProps>> = {
   about: Oathblade,
   projects: NoticeBoard,
-  experience: HallOfDeeds,
-  contact: SendingStone,
+  experience: WarBanner,
+  contact: Crystal,
 };

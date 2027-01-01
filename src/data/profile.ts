@@ -1,13 +1,8 @@
 export interface Focus {
-  id: "mern" | "ai" | "qa";
+  id: "frontend" | "backend" | "cloud" | "testing";
   title: string;
   description: string;
   skills: string[];
-}
-
-export interface Stat {
-  value: string;
-  label: string;
 }
 
 export interface Social {
@@ -35,58 +30,70 @@ export interface EducationEntry {
 export interface Certification {
   title: string;
   issuer: string;
-  year: string;
+  /** Hidden when unset. */
+  year?: string;
   url?: string;
 }
+
+/** Figures for the hero. All three can be checked in the Nexus CRM repository. */
+export const proof = {
+  projectId: "nexus-crm",
+  figures: [
+    { value: "18", label: "automated tests, across Playwright, Jest and Python" },
+    { value: "6 of 6", label: "database tables protected by Row Level Security" },
+    { value: "3", label: "CI checks on every pull request: lint, unit tests and build" },
+  ],
+};
 
 export const profile = {
   name: "Zaid Masood",
   handle: "TheZaidKnight",
-  roles: ["Full-Stack Engineer", "AI & NLP Integration", "Quality Assurance"],
+  roles: ["Full-Stack & Software Engineer", "QA Automation", "AI Integration"],
   /** One plain sentence for visitors who don't write code. */
   pitch:
-    "I build web products end to end and add AI that does real work, from reviewing legal contracts to forecasting revenue.",
-  coreStack: ["Next.js", "TypeScript", "AI/RAG", "AWS", "Docker"],
+    "I build web apps end to end, from Next.js front ends to FastAPI and PostgreSQL back ends, and test them with Playwright and Jest.",
+  coreStack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Supabase", "AWS", "Docker", "Playwright", "Jest"],
   availability: "Available for opportunities",
-  bio: "Building intelligent, scalable applications with the MERN stack, weaving in AI & LLM-powered capabilities, and shipping with confidence backed by rigorous QA.",
+  bio: "Full-stack and software engineer who builds web apps with Next.js, TypeScript, Node.js and FastAPI on PostgreSQL, tests them with Playwright and Jest, and adds AI features with LangGraph and RAG.",
 };
 
 export const focuses: Focus[] = [
   {
-    id: "mern",
-    title: "MERN Stack",
-    description:
-      "Architecting full-stack applications from the ground up — responsive React UIs, RESTful Node/Express APIs, and flexible MongoDB data models. Clean code, scalable patterns.",
-    skills: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "Supabase", "TypeScript", "Next.js", "Redux"],
+    id: "frontend",
+    title: "Frontend & Full-Stack",
+    description: "Responsive, typed interfaces, connected to the API and database behind them.",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux", "MERN Stack"],
   },
   {
-    id: "ai",
-    title: "AI & NLP",
-    description:
-      "Integrating large language models and retrieval-augmented generation pipelines into production products. Building intelligent assistants, semantic search, and NLP microservices.",
-    skills: ["LangGraph", "LangChain", "OpenAI", "RAG", "Qdrant", "Vector DBs", "Python", "FastAPI"],
+    id: "backend",
+    title: "Backend & AI/RAG",
+    description: "REST and async APIs, relational and vector databases, and features built on language models.",
+    skills: [
+      "FastAPI", "Node.js", "Express", "Python", "PostgreSQL", "Supabase", "MongoDB",
+      "LangGraph", "LangChain", "RAG", "OpenAI", "Qdrant", "ChromaDB",
+    ],
   },
   {
-    id: "qa",
-    title: "Quality Assurance",
-    description:
-      "Ensuring every release is bulletproof through automated end-to-end, integration, and unit testing. Advocating for quality as a first-class engineering concern.",
-    skills: ["Jest", "Playwright", "RTL", "CI/CD", "GitHub Actions", "Postman"],
+    id: "cloud",
+    title: "Cloud & DevOps",
+    description: "Containerized services, pipelines that check every change before it merges, and projects built in the AWS Sandbox, backed by three AWS certifications.",
+    skills: ["AWS", "Docker", "GitHub Actions", "CI/CD", "Vercel"],
+  },
+  {
+    id: "testing",
+    title: "Testing & QA",
+    description: "End-to-end, unit and API tests, plus access rules enforced in the database.",
+    skills: ["Playwright", "Jest", "React Testing Library", "API Testing", "Postman", "RBAC & RLS Security"],
   },
 ];
 
-export const stats: Stat[] = [
-  { value: "2025–Present", label: "Professional Experience" },
-  { value: "3", label: "Flagship Projects" },
-  { value: "AI/ML", label: "Integration Focus" },
-  { value: "100%", label: "Test Coverage Goal" },
-];
+export const GITHUB_URL = "https://github.com/TheZaidKnight";
 
 export const socials: Social[] = [
   {
     id: "github",
     label: "GitHub",
-    href: "https://github.com/TheZaidKnight",
+    href: GITHUB_URL,
     display: "TheZaidKnight",
   },
   {
@@ -111,9 +118,9 @@ export const experience: ExperienceEntry[] = [
     location: "Islamabad, PK",
     period: "Sept 2026 – Present",
     highlights: [
-      "Take direct product ownership of client-facing AI automations, conversational agents, and workflow integrations.",
-      "Architect full-stack modules in Python and Node.js to bridge LLM endpoints with persistent database systems.",
-      "Execute daily AI-assisted development workflows, maintain code quality, and debug live deployments.",
+      "Own client-facing AI automations, conversational agents and workflow integrations.",
+      "Build full-stack modules in Python and Node.js that connect language models to databases.",
+      "Maintain code quality and debug live deployments, using AI-assisted development tools daily.",
     ],
   },
   {
@@ -122,9 +129,9 @@ export const experience: ExperienceEntry[] = [
     location: "Hybrid",
     period: "July 2025 – Aug 2025",
     highlights: [
-      "Developed interactive simulation and software components using modern engineering workflows and design patterns.",
-      "Collaborated with cross-functional team members on feature implementation, state management, and UI logic.",
-      "Executed systematic debugging, performance profiling, and test coverage across agile development cycles using Git.",
+      "Built components for interactive simulations and other software.",
+      "Worked with a cross-functional team on features, state management and UI logic.",
+      "Handled debugging, performance profiling and test coverage in an agile team using Git.",
     ],
   },
 ];
@@ -144,5 +151,9 @@ export const education: EducationEntry[] = [
   },
 ];
 
-/** Certifications earned. The drawer shows this section once it has entries. */
-export const certifications: Certification[] = [];
+/** Certifications earned. */
+export const certifications: Certification[] = [
+  { title: "AWS Cloud Practitioner", issuer: "Amazon Web Services" },
+  { title: "AWS Cloud Web Application Builder", issuer: "Amazon Web Services" },
+  { title: "AWS Academy Graduate - Cloud Foundations", issuer: "Amazon Web Services" },
+];

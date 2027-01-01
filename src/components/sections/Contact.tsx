@@ -1,12 +1,11 @@
 "use client";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { ArrowUpRight } from "lucide-react";
+import { SOCIAL_ICONS } from "@/components/ui/BrandIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile, socials } from "@/data/profile";
 import { SPRING, reveal } from "@/lib/motion";
 
-const ICONS = { github: GithubIcon, linkedin: LinkedinIcon, email: Mail };
 /** Email first, as most recruiters will want that one. */
 const WAYS = [...socials].sort((a, b) => Number(b.id === "email") - Number(a.id === "email"));
 
@@ -20,11 +19,11 @@ export default function Contact() {
       <div className="relative mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <SectionHeading
           title="Contact"
-          subtitle={`${profile.availability}. Email is the quickest way to reach me about a role or a project.`}
+          subtitle={`${profile.availability}. Email is the quickest way to reach me.`}
         />
         <ul className="space-y-3">
           {WAYS.map(({ id, label, href, display }, i) => {
-            const Icon = ICONS[id];
+            const Icon = SOCIAL_ICONS[id];
             return (
               <motion.li key={id} {...reveal(i * 0.1, 24)}>
                 <motion.a

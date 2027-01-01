@@ -8,22 +8,22 @@ import { DRAG_THRESHOLD, HOTSPOTS } from "./hotspots";
 
 const BOARD = HOTSPOTS.find((spot) => spot.id === "projects")!;
 
-/** Where each contract hangs on the board. The first projects in src/data fill these slots. */
+/** Where each project notice hangs on the board. The first projects in src/data fill these slots. */
 const SLOTS = [
   { x: -0.92, y: 2.02, width: 0.72, height: 0.92, tilt: 0.05 },
   { x: 0, y: 1.9, width: 0.8, height: 1.08, tilt: -0.03 },
   { x: 0.93, y: 2.04, width: 0.7, height: 0.86, tilt: 0.07 },
 ];
 
-interface QuestNoticesProps {
-  /** The contract open in the Quest Log, if any. */
+interface ProjectNoticesProps {
+  /** The project open in the drawer, if any. */
   openId: string | null;
   /** Off while another activity owns the pointer. */
   enabled: boolean;
   onOpen: (projectId: string) => void;
 }
 
-export default function QuestNotices({ openId, enabled, onOpen }: QuestNoticesProps) {
+export default function ProjectNotices({ openId, enabled, onOpen }: ProjectNoticesProps) {
   return (
     <group position={BOARD.position} rotation-y={BOARD.rotationY}>
       {projects.slice(0, SLOTS.length).map((project, i) => (

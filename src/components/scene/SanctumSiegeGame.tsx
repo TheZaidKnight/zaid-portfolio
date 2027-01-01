@@ -20,7 +20,7 @@ interface SanctumSiegeGameProps {
 }
 
 /**
- * The secret trial: the courtyard as an arena, with the knight under the player's control.
+ * The hidden game: the courtyard as an arena, with the knight under the player's control.
  * Mount it with a new `key` to start over. Its HUD is in overlay/SiegeHud.tsx.
  */
 export default function SanctumSiegeGame({ inputRef, onReport, reducedMotion }: SanctumSiegeGameProps) {

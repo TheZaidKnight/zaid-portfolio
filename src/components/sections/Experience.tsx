@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { certifications, education, experience, stats } from "@/data/profile";
-import { SPRING, reveal } from "@/lib/motion";
+import { certifications, education, experience } from "@/data/profile";
+import { reveal } from "@/lib/motion";
 
 export default function Experience() {
   return (
     <section id="experience" className="relative py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading label="Career" title="Experience" />
+        <SectionHeading title="Experience" />
 
         <div className="grid gap-7 lg:grid-cols-3">
           <GlassCard className="lg:col-span-2">
@@ -59,21 +59,6 @@ export default function Experience() {
             )}
           </GlassCard>
         </div>
-
-        <dl className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map(({ value, label }, i) => (
-            <motion.div
-              key={label}
-              {...reveal(i * 0.08, 30)}
-              whileHover={{ y: -4 }}
-              transition={SPRING}
-              className="gold-edge flex flex-col-reverse justify-end rounded-lg border border-mocha bg-espresso-raised p-5 text-center"
-            >
-              <dt className="mt-1 text-sm text-sand">{label}</dt>
-              <dd className="font-display gold-text text-xl font-semibold sm:text-2xl">{value}</dd>
-            </motion.div>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -81,7 +66,7 @@ export default function Experience() {
 
 interface EntryProps {
   delay: number;
-  period: string;
+  period?: string;
   title: string;
   place: string;
   children?: ReactNode;
@@ -98,7 +83,7 @@ function Entry({ delay, period, title, place, children }: EntryProps) {
         aria-hidden
         className="absolute -left-[5px] top-2 h-[9px] w-[9px] rotate-45 border border-burnt-bright bg-espresso transition duration-300 group-hover/entry:scale-125 group-hover/entry:bg-burnt-bright group-hover/entry:shadow-[0_0_12px_rgba(219,143,66,0.9)]"
       />
-      <p className="text-sm text-sand">{period}</p>
+      {period && <p className="text-sm text-sand">{period}</p>}
       <h4 className="mt-0.5 text-lg font-semibold text-ivory">{title}</h4>
       <p className="text-champagne">{place}</p>
       {children}

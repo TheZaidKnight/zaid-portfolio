@@ -21,7 +21,7 @@ const LEFT = -1;
 const RIGHT = 1;
 const SIDES = [LEFT, RIGHT] as const;
 
-export interface KnightPersonaProps {
+interface KnightPersonaProps {
   /** `idle` rests both hands on the planted greatsword, `combat` holds it ready. */
   mode?: "idle" | "combat";
   position?: Vec3;

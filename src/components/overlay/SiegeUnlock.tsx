@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Swords } from "lucide-react";
-import { GrimoireButton, GrimoireOrnaments } from "./grimoire";
+import { PanelButton, PanelCorners, QuietButton } from "./panel";
 
 interface SiegeUnlockProps {
   onLaunch: () => void;
@@ -10,7 +10,7 @@ interface SiegeUnlockProps {
   reducedMotion: boolean;
 }
 
-/** Announces the secret trial. Rune Memory waits behind it. */
+/** Announces the hidden game. Rune Memory waits behind it. */
 export default function SiegeUnlock({ onLaunch, onDismiss, reducedMotion }: SiegeUnlockProps) {
   const panel = useRef<HTMLDivElement>(null);
 
@@ -43,34 +43,28 @@ export default function SiegeUnlock({ onLaunch, onDismiss, reducedMotion }: Sieg
         initial={reducedMotion ? false : { scale: 0.7, y: 30 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 210, damping: 17 }}
-        className="relative w-full max-w-md rounded-md border border-burnt/70 bg-gradient-to-b from-espresso-raised to-espresso px-7 py-9 text-center shadow-[0_0_90px_rgba(230,120,50,0.35)] outline-none"
+        className="relative w-full max-w-md rounded-md border border-burnt/60 bg-espresso px-7 py-9 text-center shadow-2xl shadow-black/60 outline-none"
       >
-        <GrimoireOrnaments />
+        <PanelCorners />
         <motion.div
           aria-hidden
           initial={reducedMotion ? false : { rotate: -140, scale: 0 }}
           animate={{ rotate: 0, scale: 1 }}
           transition={{ delay: 0.15, type: "spring", stiffness: 160, damping: 12 }}
-          className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-champagne bg-[#7e1f22] text-champagne shadow-[0_0_40px_rgba(255,130,60,0.6)]"
+          className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-burnt/60 bg-burnt/10 text-champagne"
         >
           <Swords size={38} />
         </motion.div>
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-burnt-bright">Secret Trial Unlocked</p>
+        <p className="text-sm font-medium text-burnt-bright">Hidden game unlocked</p>
         <h2 id="siege-unlock-title" className="font-display mt-1 text-3xl font-semibold text-champagne sm:text-4xl">
           Sanctum Siege
         </h2>
         <p id="siege-unlock-text" className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-ivory">
-          The runes remember you. Take up the knight’s greatsword and hold the courtyard against the shadows.
+          You control the knight. Hold off each wave of enemies for as long as you can.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <GrimoireButton onClick={onLaunch}>Begin the siege</GrimoireButton>
-          <button
-            type="button"
-            onClick={onDismiss}
-            className="rounded-[4px] px-4 py-2.5 text-sm font-medium text-sand hover:bg-burnt/15 focus-visible:outline-2 focus-visible:outline-champagne"
-          >
-            Keep playing
-          </button>
+          <PanelButton onClick={onLaunch}>Play now</PanelButton>
+          <QuietButton onClick={onDismiss}>Keep playing Rune Memory</QuietButton>
         </div>
       </motion.div>
     </motion.div>

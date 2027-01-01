@@ -4,7 +4,7 @@ import { EASE } from "@/lib/motion";
 
 const VIEWPORT = { once: true, amount: "some" } as const;
 
-/** A gold hairline that draws itself outward from a small diamond, as on the Sanctum's grimoire. */
+/** A gold hairline that draws itself outward from a small diamond. */
 export default function SectionDivider() {
   return (
     <div aria-hidden className="relative z-10 mx-auto flex h-px max-w-6xl items-center justify-center">

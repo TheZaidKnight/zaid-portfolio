@@ -1,18 +1,17 @@
 "use client";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Castle, MessageSquare } from "lucide-react";
+import { ArrowDown, Box, FileText, MessageSquare } from "lucide-react";
 import Badges from "@/components/ui/Badges";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { education, experience, profile, socials } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { education, experience, GITHUB_URL, profile, proof } from "@/data/profile";
 import { EASE, reveal } from "@/lib/motion";
 import { preloadSanctum } from "@/lib/preloadSanctum";
 import { SANCTUM_HASH } from "@/lib/sanctum";
-import SanctumPreview from "./SanctumPreview";
 
 const [firstName, ...otherNames] = profile.name.split(" ");
-const github = socials.find(({ id }) => id === "github");
 
 const [job] = experience;
 const [degree] = education;
@@ -42,14 +41,13 @@ export default function Hero() {
 
   const glow1Y = useTransform(scrollYProgress, [0, 1], drift("40%"));
   const glow2Y = useTransform(scrollYProgress, [0, 1], drift("-30%"));
-  const glow3Y = useTransform(scrollYProgress, [0, 1], drift("20%"));
   const textY = useTransform(scrollYProgress, [0, 1], drift("14%"));
   const textOpacity = useTransform(scrollYProgress, [0.1, 0.7], [1, 0]);
   const pictureY = useTransform(scrollYProgress, [0, 1], drift("-7%"));
 
   return (
     <section id="hero" ref={ref} className="relative overflow-hidden">
-      {/* ── Firelight: three slow glows that drift at different speeds ── */}
+      {/* ── Firelight: two slow glows that drift at different speeds ── */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <motion.div
           style={{ y: glow1Y }}
@@ -62,12 +60,6 @@ export default function Hero() {
           animate={{ scale: [1, 1.12, 1], opacity: [0.5, 0.8, 0.5] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           className="absolute -right-32 top-0 h-[42rem] w-[42rem] bg-[radial-gradient(closest-side,rgba(219,143,66,0.3),transparent)]"
-        />
-        <motion.div
-          style={{ y: glow3Y }}
-          animate={{ scale: [1, 1.15, 1] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-          className="absolute -bottom-40 left-1/3 h-[32rem] w-[32rem] bg-[radial-gradient(closest-side,rgba(244,217,160,0.1),transparent)]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(var(--color-champagne)_1px,transparent_1px),linear-gradient(90deg,var(--color-champagne)_1px,transparent_1px)] bg-[size:60px_60px] opacity-[0.03]" />
       </div>
@@ -91,12 +83,9 @@ export default function Hero() {
               </motion.h1>
               <motion.p
                 variants={item}
-                className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xl font-medium text-ivory sm:text-2xl"
+                className="mt-4 text-2xl font-semibold text-ivory sm:text-3xl"
               >
                 {profile.roles[0]}
-                <span className="font-display border-burnt text-base font-medium text-sand sm:border-l sm:pl-4 sm:text-lg">
-                  {profile.handle}
-                </span>
               </motion.p>
               <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-ivory">
                 {profile.pitch}
@@ -107,34 +96,17 @@ export default function Hero() {
 
               <motion.div variants={item} className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-start">
                 <ButtonLink href="#projects" size="lg" magnetic>
-                  Explore 2D Portfolio
+                  View projects
                   <ArrowDown
                     size={18}
                     aria-hidden
                     className="transition-transform duration-300 group-hover/button:translate-y-1"
                   />
                 </ButtonLink>
-                <div className="flex flex-col gap-2 text-center">
-                  <ButtonLink
-                    href={SANCTUM_HASH}
-                    variant="outline"
-                    size="lg"
-                    magnetic
-                    aria-describedby="sanctum-note"
-                    onPointerEnter={preloadSanctum}
-                    className="ember-pulse"
-                  >
-                    <Castle
-                      size={18}
-                      aria-hidden
-                      className="transition-transform duration-300 group-hover/button:-rotate-6 group-hover/button:scale-110"
-                    />
-                    Enter 3D Sanctum
-                  </ButtonLink>
-                  <p id="sanctum-note" className="text-[13px] text-sand">
-                    Interactive RPG mode · Optional
-                  </p>
-                </div>
+                <ButtonLink href="/resume" variant="outline" size="lg" magnetic>
+                  <FileText size={18} aria-hidden />
+                  View resume
+                </ButtonLink>
               </motion.div>
 
               <motion.div variants={item} className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
@@ -145,21 +117,23 @@ export default function Hero() {
                     className="text-burnt-bright transition-transform duration-300 group-hover/text:-rotate-12 group-hover/text:scale-110"
                   />
                   <span className="underline decoration-burnt underline-offset-4 group-hover/text:decoration-champagne">
-                    Have a question? Ask the AI assistant
+                    Ask the AI assistant
                   </span>
                 </a>
-                {github && (
-                  <a href={github.href} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-                    <GithubIcon size={16} />
-                    GitHub
-                  </a>
-                )}
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                  <GithubIcon size={16} />
+                  GitHub
+                </a>
+                <a href={SANCTUM_HASH} onPointerEnter={preloadSanctum} className={TEXT_LINK}>
+                  <Box size={16} aria-hidden className="text-burnt-bright" />
+                  Interactive 3D View · Optional
+                </a>
               </motion.div>
             </motion.div>
           </motion.div>
 
           <motion.div style={{ y: pictureY }}>
-            <SanctumPreview />
+            <Proof />
           </motion.div>
         </div>
 
@@ -180,14 +154,37 @@ export default function Hero() {
         </dl>
       </div>
 
-      <motion.div
-        aria-hidden
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute inset-x-0 bottom-5 flex justify-center text-burnt-bright"
-      >
-        <ArrowDown size={18} />
-      </motion.div>
     </section>
+  );
+}
+
+const proofProject = projects.find(({ id }) => id === proof.projectId);
+
+/** Checkable engineering figures, beside the introduction. */
+function Proof() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.9, delay: 0.5, ease: EASE } }}
+      className="gold-edge rounded-lg border border-mocha bg-espresso-raised p-6 sm:p-7"
+    >
+      <p className="text-sm text-sand">
+        Tested and secured:{" "}
+        <a
+          href={`#${proof.projectId}`}
+          className="font-medium text-champagne underline decoration-burnt underline-offset-4 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-champagne"
+        >
+          {proofProject?.title}
+        </a>
+      </p>
+      <dl className="mt-5 space-y-5">
+        {proof.figures.map(({ value, label }) => (
+          <div key={label} className="flex flex-col-reverse border-t border-mocha pt-4">
+            <dt className="text-[15px] leading-snug text-ivory">{label}</dt>
+            <dd className="text-3xl font-semibold text-champagne">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </motion.div>
   );
 }

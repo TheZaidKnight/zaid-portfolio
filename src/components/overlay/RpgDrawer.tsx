@@ -3,34 +3,34 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Award,
+  Briefcase,
+  FolderOpen,
   Mail,
-  ScrollText,
-  Send,
-  Shield,
-  Sword,
+  User,
   X,
   type LucideIcon,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import Architecture from "@/components/ui/Architecture";
+import Badges from "@/components/ui/Badges";
+import { SOCIAL_ICONS } from "@/components/ui/BrandIcons";
 import ProjectImage from "@/components/ui/ProjectImage";
-import type { HotspotId } from "@/components/scene/hotspots";
-import { certifications, education, experience, focuses, profile, socials, stats } from "@/data/profile";
+import { HOTSPOTS, type HotspotId } from "@/components/scene/hotspots";
+import { certifications, education, experience, focuses, profile, socials } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
-import { BronzeTags, GrimoireOrnaments, GrimoireTabs, RuneList, WaxSeal } from "./grimoire";
+import { EASE } from "@/lib/motion";
+import { BulletList, PanelCorners, PanelTabs } from "./panel";
+import { useEscape } from "./useEscape";
 
-const PANELS: Record<HotspotId, { icon: LucideIcon; title: string; subtitle: string }> = {
-  about: { icon: Sword, title: "The Oathblade", subtitle: "About & Skills" },
-  projects: { icon: ScrollText, title: "Quest Log", subtitle: "Projects" },
-  experience: { icon: Award, title: "Hall of Deeds", subtitle: "Experience & Education" },
-  contact: { icon: Send, title: "Sending Stone", subtitle: "Contact" },
+const ICONS: Record<HotspotId, LucideIcon> = {
+  about: User,
+  projects: FolderOpen,
+  experience: Briefcase,
+  contact: Mail,
 };
-
-const socialIcons = { github: GithubIcon, linkedin: LinkedinIcon, email: Mail };
 
 interface RpgDrawerProps {
   active: HotspotId | null;
-  /** The contract shown in the Quest Log. */
+  /** The project shown in the projects panel. */
   projectId: string;
   onProjectChange: (id: string) => void;
   onClose: () => void;
@@ -53,20 +53,20 @@ export default function RpgDrawer({ active, projectId, onProjectChange, onClose 
           onClose={onClose}
           contentKey={project.id}
           toolbar={
-            <GrimoireTabs
-              label="Contracts"
+            <PanelTabs
+              label="Projects"
               tabs={projects.map(({ id, title }) => ({ id, label: title }))}
               selected={project.id}
               onSelect={onProjectChange}
             />
           }
         >
-          <QuestPanel project={project} />
+          <ProjectPanel project={project} />
         </DrawerPanel>
       )}
       {active === "experience" && (
         <DrawerPanel key="experience" id="experience" onClose={onClose}>
-          <DeedsPanel />
+          <ExperiencePanel />
         </DrawerPanel>
       )}
       {active === "contact" && (
@@ -88,7 +88,7 @@ interface DrawerPanelProps {
 }
 
 function DrawerPanel({ id, toolbar, contentKey, children, onClose }: DrawerPanelProps) {
-  const { icon: Icon, title, subtitle } = PANELS[id];
+  const Icon = ICONS[id];
   const panelRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const offscreen = reducedMotion ? { opacity: 0 } : { x: "110%", opacity: 0 };
@@ -97,13 +97,7 @@ function DrawerPanel({ id, toolbar, contentKey, children, onClose }: DrawerPanel
     panelRef.current?.focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  useEscape(onClose);
 
   return (
     <motion.aside
@@ -114,23 +108,18 @@ function DrawerPanel({ id, toolbar, contentKey, children, onClose }: DrawerPanel
       initial={offscreen}
       animate={{ x: 0, opacity: 1 }}
       exit={{ ...offscreen, transition: { duration: 0.25, ease: "easeIn" } }}
-      transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
-      style={{
-        backgroundImage:
-          "radial-gradient(120% 90% at 50% 25%, rgba(120,88,48,0.16) 0%, transparent 55%, rgba(0,0,0,0.45) 100%)",
-      }}
-      className="fixed inset-x-2 bottom-2 top-[38dvh] z-40 flex flex-col overflow-hidden rounded-md border border-burnt/60 bg-espresso/95 text-ivory shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:bottom-4 sm:left-auto sm:right-4 sm:top-[4.5rem] sm:w-[460px]"
+      transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.35, ease: EASE }}
+      className="fixed inset-x-2 bottom-2 top-[38dvh] z-40 flex flex-col overflow-hidden rounded-md border border-burnt/60 bg-espresso/95 text-ivory shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:bottom-auto sm:left-auto sm:right-4 sm:top-[4.5rem] sm:max-h-[calc(100dvh-5.5rem)] sm:w-[460px]"
     >
-      <GrimoireOrnaments />
+      <PanelCorners />
       <header className="flex items-center gap-4 px-6 pb-4 pt-5 sm:px-7">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-burnt/60 bg-burnt/10 text-champagne">
           <Icon size={20} aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
           <h2 id="rpg-drawer-title" className="font-display text-xl font-semibold text-champagne">
-            {title}
+            {HOTSPOTS.find((spot) => spot.id === id)?.subtitle}
           </h2>
-          <p className="text-sm text-sand">{subtitle}</p>
         </div>
         <button
           type="button"
@@ -145,7 +134,7 @@ function DrawerPanel({ id, toolbar, contentKey, children, onClose }: DrawerPanel
       <div className="mx-6 h-px shrink-0 bg-gradient-to-r from-transparent via-burnt/60 to-transparent sm:mx-7" />
       <div
         key={contentKey}
-        className="grimoire-scroll mb-2 mr-2 flex-1 space-y-7 overflow-y-auto overscroll-contain py-6 pl-6 pr-4 sm:pl-7 sm:pr-5"
+        className="panel-scroll mb-2 mr-2 flex-1 space-y-7 overflow-y-auto overscroll-contain py-6 pl-6 pr-4 sm:pl-7 sm:pr-5"
       >
         {children}
       </div>
@@ -165,17 +154,18 @@ function AboutPanel() {
         <p className="text-sm text-champagne">{profile.roles.join(" / ")}</p>
         <p className="text-[15px] leading-relaxed text-ivory">{profile.bio}</p>
       </section>
-      {focuses.map(({ id, title, skills }) => (
+      {focuses.map(({ id, title, description, skills }) => (
         <section key={id} className="space-y-3">
           <Heading>{title}</Heading>
-          <BronzeTags items={skills} />
+          <p className="text-[15px] leading-relaxed text-ivory">{description}</p>
+          <Badges items={skills} />
         </section>
       ))}
     </>
   );
 }
 
-function QuestPanel({ project }: { project: Project }) {
+function ProjectPanel({ project }: { project: Project }) {
   return (
     <article className="space-y-5">
       <div className="relative aspect-[16/8] overflow-hidden rounded-[4px] border border-burnt/40">
@@ -185,12 +175,20 @@ function QuestPanel({ project }: { project: Project }) {
         <div>
           <h3 className="font-display text-xl font-semibold text-champagne">{project.title}</h3>
           <p className="text-sm text-champagne">{project.tagline}</p>
+          {project.period && <p className="mt-0.5 text-sm text-sand">{project.period}</p>}
         </div>
-        {project.period && <WaxSeal>{project.period}</WaxSeal>}
       </div>
       <p className="text-[15px] leading-relaxed text-ivory">{project.description}</p>
-      <RuneList items={project.bullets} />
-      <BronzeTags items={project.tags} />
+      <section className="space-y-2.5">
+        <Heading>Architecture</Heading>
+        <Architecture steps={project.architecture} />
+      </section>
+      <BulletList items={project.bullets} />
+      <section className="space-y-2.5">
+        <Heading>Reliability & testing</Heading>
+        <BulletList items={project.reliability} />
+      </section>
+      <Badges items={project.tags} />
       <div className="flex flex-wrap gap-5">
         {project.repoUrl && <TextLink href={project.repoUrl}>View on GitHub</TextLink>}
         {project.liveUrl && <TextLink href={project.liveUrl}>Visit website</TextLink>}
@@ -199,17 +197,9 @@ function QuestPanel({ project }: { project: Project }) {
   );
 }
 
-function DeedsPanel() {
+function ExperiencePanel() {
   return (
     <>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-burnt/30 bg-burnt/30">
-        {stats.map(({ value, label }) => (
-          <div key={label} className="flex flex-col-reverse bg-espresso-raised p-4">
-            <dt className="text-xs text-sand">{label}</dt>
-            <dd className="font-display text-xl font-semibold text-champagne">{value}</dd>
-          </div>
-        ))}
-      </dl>
       {experience.length > 0 && (
         <section className="space-y-5">
           <Heading>Experience</Heading>
@@ -219,10 +209,11 @@ function DeedsPanel() {
                 <p className="font-medium text-ivory">
                   {role}, {organization}
                 </p>
-                <p className="mb-2 text-sm text-sand">{location}</p>
-                <WaxSeal>{period}</WaxSeal>
+                <p className="text-sm text-sand">
+                  {period}, {location}
+                </p>
               </div>
-              <RuneList items={highlights} />
+              <BulletList items={highlights} />
             </div>
           ))}
         </section>
@@ -232,30 +223,22 @@ function DeedsPanel() {
         {education.map(({ institution, qualification, location, period }) => (
           <div key={institution}>
             <p className="font-medium text-ivory">{qualification}</p>
-            <p className="mb-2 text-sm text-sand">
+            <p className="text-sm text-sand">
               {institution}, {location}
             </p>
-            <WaxSeal>{period}</WaxSeal>
+            <p className="text-sm text-sand">{period}</p>
           </div>
         ))}
       </section>
-      {focuses.map(({ id, title, description }) => (
-        <section key={id} className="flex gap-3">
-          <Shield size={18} className="mt-0.5 shrink-0 text-champagne" aria-hidden />
-          <div className="space-y-1.5">
-            <Heading>{title}</Heading>
-            <p className="text-[15px] leading-relaxed text-ivory">{description}</p>
-          </div>
-        </section>
-      ))}
       {certifications.length > 0 && (
         <section className="space-y-4">
           <Heading>Certifications</Heading>
           {certifications.map(({ title, issuer, year, url }) => (
             <div key={title}>
               <p className="font-medium text-ivory">{title}</p>
-              <p className="mb-2 text-sm text-sand">{issuer}</p>
-              <WaxSeal>{year}</WaxSeal>
+              <p className="text-sm text-sand">
+                {[issuer, year].filter(Boolean).join(", ")}
+              </p>
               {url && <TextLink href={url}>View credential</TextLink>}
             </div>
           ))}
@@ -268,10 +251,12 @@ function DeedsPanel() {
 function ContactPanel() {
   return (
     <>
-      <WaxSeal>{profile.availability}</WaxSeal>
+      <p className="text-[15px] leading-relaxed text-ivory">
+        {profile.availability}. Email is the quickest way to reach me.
+      </p>
       <ul className="space-y-3">
         {socials.map(({ id, label, href, display }) => {
-          const Icon = socialIcons[id];
+          const Icon = SOCIAL_ICONS[id];
           return (
             <li key={id}>
               <a

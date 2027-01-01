@@ -1,3 +1,5 @@
+import { Mail } from "lucide-react";
+
 export function GithubIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -13,3 +15,6 @@ export function LinkedinIcon({ size = 16 }: { size?: number }) {
     </svg>
   );
 }
+
+/** One icon for each entry in `socials`. */
+export const SOCIAL_ICONS = { github: GithubIcon, linkedin: LinkedinIcon, email: Mail };

@@ -1,49 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import { Cinzel, Inter } from "next/font/google";
+import { GITHUB_URL, profile } from "@/data/profile";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" });
+
+const title = `${profile.name} | ${profile.roles[0]}`;
+
 export const metadata: Metadata = {
-  title: "Zaid Masood — Full-Stack Engineer & AI Integrations",
-  description:
-    "Portfolio of Zaid Masood, a Full-Stack Engineer working with Next.js, TypeScript, AI/RAG, AWS and Docker.",
-  keywords: [
-    "Zaid Masood",
-    "Full-Stack Developer",
-    "MERN Stack",
-    "AI Integration",
-    "NLP",
-    "LangChain",
-    "React",
-    "Node.js",
-    "Quality Assurance",
-    "Next.js",
-    "TypeScript",
-  ],
-  authors: [{ name: "Zaid Masood", url: "https://github.com/TheZaidKnight" }],
-  creator: "Zaid Masood",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: "Zaid Masood — Full-Stack Engineer & AI Integrations",
-    description:
-      "Building intelligent, scalable applications with the MERN stack and AI-powered capabilities.",
-    siteName: "Zaid Masood Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Zaid Masood — Full-Stack Engineer & AI Integrations",
-    description:
-      "Building intelligent, scalable applications with the MERN stack and AI-powered capabilities.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title,
+  description: profile.pitch,
+  authors: [{ name: profile.name, url: GITHUB_URL }],
+  openGraph: { type: "website", locale: "en_US", title, description: profile.pitch },
 };
 
 export const viewport: Viewport = {
   themeColor: "#1e1711",
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -52,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${cinzel.variable}`}>
       <body className="antialiased">
         {/* Entrance animations start hidden, so show everything when there are no scripts to run them. */}
         <noscript>

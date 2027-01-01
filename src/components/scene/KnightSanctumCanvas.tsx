@@ -12,7 +12,7 @@ import { projects } from "@/data/projects";
 import CameraRig, { CameraResetButton } from "./CameraRig";
 import Diorama from "./Diorama";
 import InteractiveHotspots, { HotspotLabels, type LabelElements } from "./InteractiveHotspots";
-import QuestNotices from "./QuestNotices";
+import ProjectNotices from "./ProjectNotices";
 import DiceTray from "./games/DiceTray";
 import RuneMonoliths from "./games/RuneMonoliths";
 import { useStoredNumber } from "./games/storage";
@@ -180,7 +180,7 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
               onHover={setHovered}
               onSelect={select}
             />
-            <QuestNotices
+            <ProjectNotices
               openId={focus === "projects" ? projectId : null}
               enabled={!playing && !siege.active}
               onOpen={openProject}
@@ -230,7 +230,7 @@ export default function KnightSanctumCanvas({ onExit }: { onExit: () => void }) 
           <CameraResetButton onReset={reset} />
           {!focus && (
             <p className="pointer-events-none text-xs text-sand">
-              Drag to look around. Select a relic to inspect it.
+              Drag to look around. Select an object to open it.
             </p>
           )}
         </div>

@@ -5,7 +5,12 @@ export interface Project {
   /** When it was built. Hidden when unset. */
   period?: string;
   description: string;
+  /** The path of a request, from the front end to the data. */
+  architecture: string[];
+  /** What was built and what it achieved. */
   bullets: string[];
+  /** How it is tested, secured and kept running. */
+  reliability: string[];
   tags: string[];
   /** Public repository. Leave unset for closed-source projects. */
   repoUrl?: string;
@@ -19,48 +24,65 @@ export const projects: Project[] = [
   {
     id: "docintel",
     title: "DocIntel",
-    tagline: "Agentic AI Legal Contract Platform",
+    tagline: "AI Contract Review Platform",
     period: "May 2026 – June 2026",
     description:
-      "An agentic AI platform that benchmarks contract clauses and detects risk in legal contracts.",
+      "Reads PDF and Word contracts, scores their risk and answers questions about them.",
+    architecture: ["Next.js", "FastAPI", "LangGraph agent", "ChromaDB"],
     bullets: [
-      "Architected a production-grade Agentic AI platform orchestrating specialized autonomous worker agents",
-      "Engineered an advanced RAG pipeline pairing OpenAI embeddings with a Qdrant vector database to benchmark contract clauses",
-      "Deployed custom asynchronous FastAPI endpoints inside Docker, achieving >90% risk detection accuracy",
+      "Worked mainly on the frontend and UI in a team project, and contributed to the accuracy model",
+      "Uses 90% fewer LLM requests per contract (1 instead of 10), cutting analysis from about 30 seconds to 8",
+      "Answers questions through a RAG agent that cites the page behind each claim",
     ],
-    tags: ["LangGraph", "Python", "FastAPI", "React", "Qdrant", "Docker"],
-    repoUrl: "https://github.com/TheZaidKnight/DocIntel.git",
+    reliability: [
+      "Async endpoints with rate limits, timeouts and automatic retries",
+      "Typed request validation and structured JSON logs",
+      "Docker Compose setup with API health checks",
+    ],
+    tags: ["Next.js", "TypeScript", "FastAPI", "LangGraph", "ChromaDB", "Docker"],
+    repoUrl: "https://github.com/TheZaidKnight/DocIntel",
     image: "/projects/docintel.png",
   },
   {
     id: "dentalos",
     title: "DentalOS",
-    tagline: "Multi-Tenant Operations Platform",
+    tagline: "Operations Platform for Dental Clinics",
     period: "July 2026",
     description:
-      "A multi-tenant operations platform with responsive views, RESTful microservices, and a normalized PostgreSQL data model.",
+      "A multi-tenant platform that many clinics share, with each clinic’s data kept separate. The source code is private.",
+    architecture: ["Next.js", "Node.js + Express", "PostgreSQL on Supabase"],
     bullets: [
-      "Engineered dynamic responsive views and secure token-based authentication",
-      "Developed RESTful backend microservices in Node.js, establishing automated data synchronization and external notification hooks",
-      "Designed and optimized normalized relational schemas in PostgreSQL, ensuring high database throughput and consistency",
+      "Built the responsive interface",
+      "Developed Node.js REST microservices that sync data and trigger external notifications",
+      "Designed normalized PostgreSQL schemas, tuned for throughput and consistency",
     ],
-    tags: ["Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs"],
+    reliability: [
+      "Token-based authentication on the API",
+      "Multi-tenant data model that keeps each clinic’s data separate",
+    ],
+    tags: ["Next.js", "Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs"],
     liveUrl: "https://thedentalos.com/",
     image: "/projects/dentalos.png",
   },
   {
     id: "nexus-crm",
     title: "Nexus CRM",
-    tagline: "AI-Powered CRM Dashboard",
+    tagline: "CRM Dashboard with AI Forecasting",
     description:
-      "A multi-tenant customer relationship management dashboard with AI-powered revenue forecasting and customer sentiment analysis.",
+      "Tracks customer relationships, forecasts revenue and analyzes customer sentiment.",
+    architecture: ["Next.js", "Server Actions + API routes", "Supabase PostgreSQL", "Flask AI service"],
     bullets: [
-      "Built multi-tenant workspaces with role-based access control, Supabase Row Level Security, and database-backed audit logs",
-      "Developed a Python/Flask AI microservice for TensorFlow revenue forecasting and NLP sentiment analysis, proxied through authenticated Next.js API routes",
-      "Covered the app with Jest unit tests and Playwright E2E tests, with GitHub Actions running lint, unit tests, and production builds",
+      "Built multi-tenant workspaces with separate system and workspace roles",
+      "Developed a Flask service for TensorFlow revenue forecasts and sentiment scoring of customer notes",
+      "Recorded sign-ups, invitations and role changes in a database audit log",
     ],
-    tags: ["Next.js", "Supabase", "TensorFlow", "TypeScript", "Flask", "Playwright"],
-    repoUrl: "https://github.com/TheZaidKnight/crm-ai-dashboard.git",
+    reliability: [
+      "18 automated tests: 3 Playwright end-to-end, 11 Jest and 4 Python API tests",
+      "GitHub Actions runs lint, Jest and a production build on every pull request",
+      "Role-based access (RBAC), with Row Level Security on all 6 tables",
+    ],
+    tags: ["Next.js", "TypeScript", "Supabase", "Flask", "TensorFlow", "Playwright", "Jest"],
+    repoUrl: "https://github.com/TheZaidKnight/crm-ai-dashboard",
     image: "/projects/nexus-crm.png",
   },
 ];

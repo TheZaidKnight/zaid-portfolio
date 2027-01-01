@@ -1,10 +1,10 @@
 "use client";
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Bot, User, Sparkles, RefreshCw } from "lucide-react";
+import { Send, Bot, User, RefreshCw } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
-import { reveal } from "@/lib/motion";
+import { EASE, reveal } from "@/lib/motion";
 
 interface Message {
   id: string;
@@ -21,18 +21,18 @@ function makeWelcomeMessage(): Message[] {
       id: "welcome",
       role: "assistant",
       content:
-        "Hi! 👋 I'm Zaid's AI portfolio assistant. Ask me about his skills, projects, experience or availability. My answers come straight from this portfolio.",
+        "Hi, I'm the AI assistant for Zaid's portfolio. What would you like to know?",
       timestamp: new Date(),
     },
   ];
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What tech stack does Zaid specialize in?",
-  "Tell me about his AI/NLP experience",
-  "What did he build for DocIntel?",
-  "What's his approach to quality assurance?",
-  "How can I contact him about a role?",
+  "What tech stack does Zaid use?",
+  "What has he built with AI?",
+  "What is DocIntel?",
+  "How does he test his work?",
+  "How can I contact him?",
 ];
 
 /** Matches the server's limit on a single question. */
@@ -176,12 +176,10 @@ export default function Chat() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto h-[46rem] max-w-5xl bg-[radial-gradient(closest-side,rgba(200,121,44,0.16),transparent)]"
       />
-      <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-6xl gap-x-16 px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_2fr]">
         <SectionHeading
-          label="AI assistant"
-          title="Ask the assistant"
-          subtitle="Ask anything about my skills, projects, or availability. Answers are generated from the data on this site."
-          center
+          title="Ask the AI assistant"
+          subtitle="Ask about my skills, projects or availability. It answers only from what’s on this site."
         />
 
         <motion.div
@@ -191,23 +189,14 @@ export default function Chat() {
           {/* Chat Header */}
           <div className="flex items-center justify-between border-b border-mocha bg-mocha/40 px-6 py-4">
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-burnt/60 bg-burnt/15">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-burnt/60 bg-burnt/15">
                 <Bot size={18} className="text-champagne" />
-                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-espresso-raised bg-emerald-400" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-ivory">Portfolio AI</p>
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <p className="text-xs text-sand">RAG over this portfolio · Gemini</p>
-                </div>
+                <p className="text-sm font-semibold text-ivory">AI assistant</p>
+                <p className="text-xs text-sand">Powered by Gemini</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-burnt/50 bg-burnt/10 px-2.5 py-1 text-xs text-champagne max-sm:hidden">
-                <Sparkles size={12} aria-hidden className="text-burnt-bright" />
-                AI ready
-              </span>
               <button
                 suppressHydrationWarning
                 onClick={handleReset}
@@ -217,7 +206,6 @@ export default function Chat() {
               >
                 <RefreshCw size={14} className="transition-transform duration-500 group-hover/reset:rotate-180" />
               </button>
-            </div>
           </div>
 
           {/* Messages */}
@@ -233,7 +221,7 @@ export default function Chat() {
                   key={msg.id}
                   initial={{ opacity: 0, y: 16, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.3, ease: EASE }}
                   className={`flex items-end gap-3 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}
                 >
                   {/* Avatar */}
@@ -260,9 +248,7 @@ export default function Chat() {
                     </div>
                     <p
                       suppressHydrationWarning
-                      className={`mt-1.5 text-xs ${
-                        msg.role === "assistant" ? "text-sand" : "text-sand text-right"
-                      }`}
+                      className={`mt-1.5 text-xs text-sand ${msg.role === "user" ? "text-right" : ""}`}
                     >
                       {msg.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                     </p>
@@ -294,16 +280,14 @@ export default function Chat() {
           {/* Suggested Questions */}
           {messages.length <= 1 && (
             <div className="border-t border-mocha px-6 py-3">
-              <p className="mb-2 text-xs text-sand">
-                Suggested
-              </p>
+              <p className="mb-2 text-xs text-sand">Try asking</p>
               <div className="flex flex-wrap gap-2">
                 {SUGGESTED_QUESTIONS.map((q) => (
                   <button
                     suppressHydrationWarning
                     key={q}
                     onClick={() => sendMessage(q)}
-                    className="rounded-full border border-mocha bg-espresso px-3 py-1.5 text-[13px] text-sand transition duration-200 hover:-translate-y-0.5 hover:border-burnt-bright hover:bg-burnt/15 hover:text-champagne hover:shadow-[0_6px_18px_-8px_rgba(219,143,66,0.8)] focus-visible:outline-2 focus-visible:outline-champagne active:scale-95 motion-reduce:translate-none motion-reduce:scale-none motion-reduce:rotate-none"
+                    className="rounded-full border border-mocha bg-espresso px-3 py-1.5 text-[13px] text-sand transition duration-200 hover:-translate-y-0.5 hover:border-burnt-bright hover:bg-burnt/15 hover:text-champagne focus-visible:outline-2 focus-visible:outline-champagne active:scale-95 motion-reduce:translate-none motion-reduce:scale-none"
                   >
                     {q}
                   </button>
@@ -326,7 +310,7 @@ export default function Chat() {
                 onChange={(e) => setInput(e.target.value)}
                 maxLength={MAX_QUESTION}
                 aria-label="Your question"
-                placeholder="Ask about skills, projects, availability…"
+                placeholder="Ask a question"
                 disabled={isTyping}
                 className="flex-1 bg-transparent text-sm text-ivory placeholder:text-sand outline-none disabled:opacity-50"
               />
@@ -337,7 +321,7 @@ export default function Chat() {
                 disabled={!input.trim() || isTyping}
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition duration-200 focus-visible:outline-2 focus-visible:outline-champagne ${
                   input.trim() && !isTyping
-                    ? "bg-burnt text-espresso shadow-[0_0_16px_-2px_rgba(219,143,66,0.7)] hover:scale-110 hover:bg-burnt-bright active:scale-90"
+                    ? "bg-burnt text-espresso hover:scale-110 hover:bg-burnt-bright active:scale-90"
                     : "border border-mocha text-sand cursor-not-allowed"
                 }`}
               >
@@ -345,7 +329,7 @@ export default function Chat() {
               </button>
             </div>
             <p className="mt-2 text-center text-xs text-sand">
-              AI answers can contain mistakes. Please check important details with Zaid.
+              AI can make mistakes. Please confirm important details with Zaid.
             </p>
           </form>
         </motion.div>

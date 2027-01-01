@@ -1,4 +1,4 @@
-import { certifications, education, experience, focuses, profile, socials, stats } from "@/data/profile";
+import { certifications, education, experience, focuses, profile, socials } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { embed, geminiKey } from "./gemini";
 
@@ -28,27 +28,22 @@ export const CHUNKS: Chunk[] = [
     )}`,
     keywords: "hire hiring available freelance contract reach message interview recruit job opening links",
   },
-  {
-    id: "stats",
-    title: "At a glance",
-    text: list(stats.map(({ label, value }) => `${label}: ${value}`)),
-    keywords: "years how long numbers",
-  },
   ...focuses.map(({ id, title, description, skills }) => ({
     id: `skills-${id}`,
     title: `Skills: ${title}`,
     text: `${description}\nTools: ${skills.join(", ")}.`,
     keywords: {
-      mern: "tech stack technologies frontend backend full-stack web javascript database",
-      ai: "tech stack technologies llm artificial intelligence machine learning agents chatbot",
-      qa: "tech stack technologies testing tests e2e unit automation approach",
+      frontend: "tech stack technologies frontend full-stack web javascript ui",
+      backend: "tech stack technologies api database llm artificial intelligence machine learning agents chatbot",
+      cloud: "tech stack technologies deploy deployment hosting infrastructure pipeline containers",
+      testing: "tech stack technologies qa sqa quality assurance tests e2e unit automation security approach",
     }[id],
   })),
   {
     id: "experience-summary",
     title: "Work history",
     text: list(experience.map(({ role, organization, period }) => `${role}, ${organization} (${period})`)),
-    keywords: "experience jobs work worked career employer company current currently employment",
+    keywords: "experience jobs work worked career employer company current currently employment years how long",
   },
   ...experience.map(({ role, organization, location, period, highlights }) => ({
     id: `experience-${organization}`,
@@ -67,14 +62,16 @@ export const CHUNKS: Chunk[] = [
     title: `Project: ${project.title}`,
     text: [
       `${project.title}, ${project.tagline}${project.period ? ` (${project.period})` : ""}. ${project.description}`,
+      `Architecture: ${project.architecture.join(" -> ")}.`,
       list(project.bullets),
+      `Reliability and testing:\n${list(project.reliability)}`,
       `Built with: ${project.tags.join(", ")}.`,
       project.repoUrl && `Source code: ${project.repoUrl}`,
       project.liveUrl && `Website: ${project.liveUrl}`,
     ]
       .filter(Boolean)
       .join("\n"),
-    keywords: "project built build app application code demo",
+    keywords: "project built build app application code demo architecture testing qa",
   })),
   {
     id: "education",
@@ -91,9 +88,9 @@ export const CHUNKS: Chunk[] = [
     id: "certifications",
     title: "Certifications",
     text: certifications.length
-      ? list(certifications.map(({ title, issuer, year }) => `${title}, ${issuer} (${year})`))
+      ? list(certifications.map(({ title, issuer, year }) => `${title}, ${issuer}${year ? ` (${year})` : ""}`))
       : "No certifications are listed in the portfolio.",
-    keywords: "certificate certified credential course",
+    keywords: "certificate certified credential course aws cloud",
   },
 ];
 

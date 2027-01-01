@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: `Resume of ${profile.name}, ${profile.roles[0]}.`,
 };
 
-/** A one-page resume built from src/data, so it always agrees with the rest of the site. */
+/** A resume built from src/data, so it always agrees with the rest of the site. */
 export default function Resume() {
   return (
     <div className="min-h-screen px-4 pb-16 pt-5 print:p-0">
@@ -61,8 +61,8 @@ export default function Resume() {
         </Section>
 
         <Section title="Projects">
-          {projects.map(({ id, title, tagline, period, bullets, tags }) => (
-            <Entry key={id} title={`${title}, ${tagline}`} place={tags.join(", ")} period={period} points={bullets} />
+          {projects.map(({ id, title, tagline, period, bullets, reliability, tags }) => (
+            <Entry key={id} title={`${title}, ${tagline}`} place={tags.join(", ")} period={period} points={[...bullets, ...reliability]} />
           ))}
         </Section>
 

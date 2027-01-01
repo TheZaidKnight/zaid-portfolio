@@ -5,7 +5,8 @@ import { Swords, X } from "lucide-react";
 import type { FiresideGame } from "@/components/scene/hotspots";
 import { MONOLITH_RUNES, type RuneMemoryGame } from "@/components/scene/games/useRuneMemory";
 import { total, type Pair, type TavernDiceGame } from "@/components/scene/games/useTavernDice";
-import { GrimoireButton, GrimoireTabs } from "./grimoire";
+import { PanelButton, PanelTabs } from "./panel";
+import { useEscape } from "./useEscape";
 
 const GAMES: { id: FiresideGame; label: string }[] = [
   { id: "dice", label: "Tavern Dice" },
@@ -30,20 +31,14 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
     panel.current?.focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  useEscape(onClose);
 
   return (
     <motion.section
       ref={panel}
       tabIndex={-1}
       role="dialog"
-      aria-label="Fireside Games"
+      aria-label="Mini-games"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 0.4 } }}
       exit={{ opacity: 0, y: 24, transition: { duration: 0.2 } }}
@@ -51,7 +46,7 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
     >
       <div className="mb-3 flex items-center gap-2">
         <div className="flex-1">
-          <GrimoireTabs
+          <PanelTabs
             label="Games"
             tabs={GAMES}
             selected={game}
@@ -62,9 +57,9 @@ export default function FiresideHud({ game, onGameChange, dice, runes, onSiege, 
           <button
             type="button"
             onClick={onSiege}
-            aria-label="Enter the secret trial, Sanctum Siege"
+            aria-label="Play Sanctum Siege"
             title="Sanctum Siege"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sand/80 transition-colors hover:bg-[#a83232]/30 hover:text-[#ffd9c8] focus-visible:outline-2 focus-visible:outline-champagne"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sand transition-colors hover:bg-burnt/15 hover:text-champagne focus-visible:outline-2 focus-visible:outline-champagne"
           >
             <Swords size={17} aria-hidden />
           </button>
@@ -88,9 +83,9 @@ function DiceHud({ game }: { game: TavernDiceGame }) {
     <>
       <div className="flex items-center gap-3">
         <Score name="You" roll={game.player} wins={game.wins.player} />
-        <GrimoireButton onClick={game.roll} disabled={game.phase !== "idle"}>
-          {game.finished ? "New duel" : "Roll"}
-        </GrimoireButton>
+        <PanelButton onClick={game.roll} disabled={game.phase !== "idle"}>
+          {game.finished ? "New game" : "Roll"}
+        </PanelButton>
         <Score name="Innkeeper" roll={game.keeper} wins={game.wins.keeper} />
       </div>
       <Status>{game.message}</Status>
@@ -132,7 +127,7 @@ function RunesHud({ game }: { game: RuneMemoryGame }) {
       <div className="flex items-center gap-3">
         <Stat label="Level" value={game.level} />
         {waiting && (
-          <GrimoireButton onClick={game.start}>{game.phase === "idle" ? "Begin" : "Try again"}</GrimoireButton>
+          <PanelButton onClick={game.start}>{game.phase === "idle" ? "Start" : "Try again"}</PanelButton>
         )}
         <Stat label="Best cleared" value={game.best} />
       </div>

@@ -6,7 +6,7 @@ import { Drum, GlowMaterial, Halo, RuneBand, STONE_DARK, StoneMaterial } from ".
 import type { RelicProps } from "./index";
 
 /** A tiered arcane pedestal. A crystal floats above it inside two turning rune rings. */
-export default function SendingStone({ active, color, reducedMotion }: RelicProps) {
+export default function Crystal({ active, color, reducedMotion }: RelicProps) {
   const crystal = useRef<Group>(null);
   const shards = useRef<Group>(null);
   useFrame(({ clock }, delta) => {

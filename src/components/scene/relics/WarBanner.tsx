@@ -18,8 +18,8 @@ import type { RelicProps } from "./index";
 const CLOTH_WIDTH = 1.35;
 const CLOTH_LENGTH = 2.35;
 
-/** A war banner behind a pedestal that holds an open chronicle. */
-export default function HallOfDeeds({ active, color, reducedMotion }: RelicProps) {
+/** A war banner behind a pedestal that holds an open book. */
+export default function WarBanner({ active, color, reducedMotion }: RelicProps) {
   return (
     <group>
       <Banner active={active} color={color} reducedMotion={reducedMotion} />

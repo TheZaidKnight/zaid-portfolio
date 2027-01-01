@@ -11,11 +11,11 @@ const randomRune = () => Math.floor(Math.random() * MONOLITH_RUNES.length);
 type Phase = "idle" | "showing" | "input" | "cleared" | "over";
 
 const MESSAGES: Record<Phase, string> = {
-  idle: "Watch the stones light up, then touch them in the same order.",
-  showing: "Watch closely…",
-  input: "Your turn. Touch the stones.",
-  cleared: "Well remembered!",
-  over: "The runes fade.",
+  idle: "Watch the stones light up, then click them in the same order.",
+  showing: "Watch the order…",
+  input: "Your turn.",
+  cleared: "Correct.",
+  over: "Wrong stone.",
 };
 
 interface RuneMemoryOptions {

@@ -36,7 +36,7 @@ const SHINGLES: BlockItem[] = Array.from({ length: 5 }, (_, row) =>
   })
 ).flat();
 
-/** The board itself. Its contracts are separate, clickable objects in QuestNotices. */
+/** The board itself. Its project notices are separate, clickable objects in ProjectNotices. */
 export default function NoticeBoard({ active, color, reducedMotion }: RelicProps) {
   return (
     <group>
@@ -129,7 +129,7 @@ function CornerBracket({ x, y }: { x: number; y: number }) {
   );
 }
 
-/** Hangs from an iron arm in front of the board and lights the contracts. */
+/** Hangs from an iron arm in front of the board and lights the notices. */
 function HangingLantern({ active, color, reducedMotion }: RelicProps) {
   const lantern = useRef<Group>(null);
   const light = useRef<PointLight>(null);

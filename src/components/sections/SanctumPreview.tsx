@@ -2,7 +2,7 @@
 import type { CSSProperties, PointerEvent } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { EASE, SPRING } from "@/lib/motion";
+import { SPRING } from "@/lib/motion";
 import { preloadSanctum } from "@/lib/preloadSanctum";
 import { SANCTUM_HASH } from "@/lib/sanctum";
 import sanctumPreview from "../../../public/sanctum-preview.jpg";
@@ -49,22 +49,19 @@ export default function SanctumPreview() {
         href={SANCTUM_HASH}
         tabIndex={-1}
         aria-hidden
-        style={{ rotateX, rotateY, transformPerspective: 900, transformStyle: "preserve-3d" }}
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1, transition: { duration: 1.1, delay: 0.35, ease: EASE } }}
+        style={{ rotateX, rotateY, transformPerspective: 900 }}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         transition={SPRING}
-        className="gold-edge group/picture relative block rounded-lg border border-mocha bg-espresso-raised p-2"
+        className="gold-edge relative block rounded-lg overflow-hidden border border-mocha"
       >
-        <span className="relative block aspect-[4/3] overflow-hidden rounded lg:aspect-[5/6]">
+        <span className="relative block aspect-[16/10] overflow-hidden">
           <Image
             src={sanctumPreview}
             alt=""
             fill
-            priority
             placeholder="blur"
-            sizes="(min-width: 1024px) 500px, 115vw"
+            sizes="(min-width: 1024px) 560px, 115vw"
             className="preview-drift object-cover"
           />
           <span className="preview-shimmer absolute -inset-1/4 bg-[radial-gradient(closest-side,rgba(219,143,66,0.34),rgba(200,121,44,0.1)_55%,transparent)] mix-blend-screen" />
@@ -89,11 +86,6 @@ export default function SanctumPreview() {
             </span>
           ))}
         </span>
-        {/* Floats just in front of the picture, which shows as the card leans */}
-        <span
-          style={{ transform: "translateZ(28px)" }}
-          className="pointer-events-none absolute inset-4 rounded-sm border border-champagne/35 transition-[inset,border-color] duration-500 group-hover/picture:inset-5 group-hover/picture:border-champagne/80"
-        />
       </motion.a>
     </div>
   );

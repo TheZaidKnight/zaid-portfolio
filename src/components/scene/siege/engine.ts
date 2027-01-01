@@ -7,9 +7,9 @@ import { CAMPFIRE, HOTSPOTS, RUINS, TRAY, fromFire } from "../hotspots";
 
 export const MAX_HP = 100;
 /** Seconds before the first wave, while the camera flies in. */
-export const INTRO_SECONDS = 1.8;
+const INTRO_SECONDS = 1.8;
 /** How far from the centre anyone may walk. Stays clear of the pillars and the rim. */
-export const ARENA_RADIUS = 7.9;
+const ARENA_RADIUS = 7.9;
 export const PLAYER_START = { x: 0, z: 4.4 };
 
 const PLAYER_SPEED = 4.4;
@@ -29,7 +29,7 @@ export const CUT = { start: 0.25, end: 0.6 };
 const CHAIN_FROM = 0.68;
 const COMBO_MEMORY = 0.35;
 
-export type EnemyKind = "raider" | "construct";
+type EnemyKind = "raider" | "construct";
 
 const KINDS = {
   raider: { hp: 2, speed: 2, damage: 10, radius: 0.38, reach: 1.45, windUp: 0.65, recover: 0.8, weight: 1 },
@@ -50,7 +50,7 @@ const COMMITTED = 0.45;
 export const RISE_SECONDS = 0.7;
 export const DEATH_SECONDS = 0.35;
 
-export interface Enemy {
+interface Enemy {
   kind: EnemyKind;
   state: "waiting" | "rising" | "marching" | "winding" | "recovering" | "dying";
   /** Seconds in the current state. */
@@ -130,7 +130,7 @@ const spot = (id: string) => HOTSPOTS.find((hotspot) => hotspot.id === id)!;
 const board = spot("projects");
 
 /** Everything solid in the courtyard. */
-export const OBSTACLES: Circle[] = [
+const OBSTACLES: Circle[] = [
   { x: 0, z: 0, r: 1.9 },
   { x: CAMPFIRE.position[0], z: CAMPFIRE.position[2], r: 0.95 },
   { x: trayX, z: trayZ, r: 0.9 },
@@ -150,7 +150,7 @@ export const OBSTACLES: Circle[] = [
 ];
 
 /** Just inside each pillar. */
-export const GATES = RUINS.angles
+const GATES = RUINS.angles
   .filter((_, i) => i % 2 === 0)
   .map((angle) => ({ x: Math.sin(angle) * 7.4, z: Math.cos(angle) * 7.4 }));
 
@@ -200,7 +200,7 @@ export function createSiege(): Siege {
 }
 
 /** Wave 1 is three raiders. Constructs join from wave 3. */
-export function waveRoster(wave: number): EnemyKind[] {
+function waveRoster(wave: number): EnemyKind[] {
   const constructs = Math.min(Math.floor(wave / 3) + (wave > 5 ? 1 : 0), 6);
   const raiders = Math.min(2 + wave, 14) - (constructs > 1 ? 1 : 0);
   const roster: EnemyKind[] = Array(raiders).fill("raider");

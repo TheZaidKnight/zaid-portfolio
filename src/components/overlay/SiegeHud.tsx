@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LogOut, Sword, Wind } from "lucide-react";
 import { MAX_HP, type SiegeInput } from "@/components/scene/siege/engine";
 import type { SanctumSiege } from "@/components/scene/siege/useSanctumSiege";
-import { GrimoireButton, GrimoireOrnaments } from "./grimoire";
+import { profile } from "@/data/profile";
+import { PanelButton, PanelCorners, QuietButton } from "./panel";
+import { useEscape } from "./useEscape";
 
 interface SiegeHudProps {
   game: SanctumSiege;
@@ -15,13 +17,7 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
   const { stats, best } = game;
   const over = stats.phase === "over";
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onExit();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onExit]);
+  useEscape(onExit);
 
   return (
     <motion.section
@@ -35,7 +31,7 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
         <HealthBar hp={stats.hp} />
         <dl className="mt-2.5 grid grid-cols-3 text-center">
           <Figure label="Wave" value={stats.wave} />
-          <Figure label="Slain" value={stats.kills} />
+          <Figure label="Defeated" value={stats.kills} />
           <Figure label="Best wave" value={best} />
         </dl>
       </div>
@@ -54,7 +50,7 @@ export default function SiegeHud({ game, onExit }: SiegeHudProps) {
             className="pointer-events-auto absolute left-3 top-[12.5rem] inline-flex items-center gap-2 rounded-lg border border-champagne/25 bg-espresso/80 px-3.5 py-2 text-xs font-medium text-champagne backdrop-blur-md transition-colors hover:border-champagne/60 focus-visible:outline-2 focus-visible:outline-champagne sm:left-6 sm:top-auto sm:bottom-5 pointer-coarse:sm:bottom-auto pointer-coarse:sm:top-36"
           >
             <LogOut size={14} aria-hidden />
-            Exit to Sanctum
+            Exit game
           </button>
           <TouchControls inputRef={game.inputRef} dashReady={stats.dashReady} />
         </>
@@ -74,14 +70,14 @@ function HealthBar({ hp }: { hp: number }) {
   return (
     <>
       <div className="mb-1 flex items-baseline justify-between">
-        <span className="font-display text-sm font-semibold text-champagne">TheZaidKnight</span>
+        <span className="font-display text-sm font-semibold text-champagne">{profile.handle}</span>
         <span className="text-xs tabular-nums text-ivory">
           {hp} / {MAX_HP}
         </span>
       </div>
       <div
         role="meter"
-        aria-label="Knight health"
+        aria-label="Health"
         aria-valuemin={0}
         aria-valuemax={MAX_HP}
         aria-valuenow={hp}
@@ -110,7 +106,7 @@ function Figure({ label, value }: { label: string; value: number }) {
 }
 
 function WaveBanner({ phase, wave }: { phase: string; wave: number }) {
-  const text = phase === "intro" ? "Defend the Sanctum" : phase === "lull" ? `Wave ${wave} cleared` : phase === "fighting" ? `Wave ${wave}` : "";
+  const text = phase === "intro" ? "Get ready" : phase === "lull" ? `Wave ${wave} cleared` : phase === "fighting" ? `Wave ${wave}` : "";
   return (
     <div role="status" className="absolute inset-x-0 top-[30%] text-center">
       <AnimatePresence mode="wait">
@@ -149,27 +145,21 @@ function Defeat({ game, onExit }: SiegeHudProps) {
         animate={{ opacity: 1, y: 0, transition: { delay: 0.6 } }}
         className="relative w-full max-w-sm rounded-md border border-burnt/60 bg-espresso/95 px-6 py-8 text-center shadow-2xl outline-none"
       >
-        <GrimoireOrnaments />
+        <PanelCorners />
         <h2 id="siege-over" className="font-display text-3xl font-semibold text-champagne">
-          The knight falls
+          Game over
         </h2>
         <p className="mt-2 text-sm text-ivory">
-          {record ? "Your longest stand yet." : "The shadows will return. So will you."}
+          {record ? "New best." : `You reached wave ${stats.wave}.`}
         </p>
         <dl className="mt-5 grid grid-cols-3 text-center">
           <Figure label="Wave" value={stats.wave} />
-          <Figure label="Slain" value={stats.kills} />
+          <Figure label="Defeated" value={stats.kills} />
           <Figure label="Best wave" value={best} />
         </dl>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <GrimoireButton onClick={start}>Retry</GrimoireButton>
-          <button
-            type="button"
-            onClick={onExit}
-            className="rounded-[4px] px-4 py-2.5 text-sm font-medium text-sand hover:bg-burnt/15 focus-visible:outline-2 focus-visible:outline-champagne"
-          >
-            Exit to Sanctum
-          </button>
+          <PanelButton onClick={start}>Retry</PanelButton>
+          <QuietButton onClick={onExit}>Exit game</QuietButton>
         </div>
       </motion.div>
     </div>
@@ -218,7 +208,7 @@ function TouchControls({ inputRef, dashReady }: { inputRef: RefObject<SiegeInput
         onPointerDown={() => {
           inputRef.current.dash = true;
         }}
-        className={`${button} absolute bottom-7 right-28 h-16 w-16 border-[#8fe6ff]/70 bg-[#173040]/70 ${dashReady ? "" : "opacity-45"}`}
+        className={`${button} absolute bottom-7 right-28 h-16 w-16 border-champagne/60 bg-espresso/70 ${dashReady ? "" : "opacity-45"}`}
       >
         <Wind size={24} aria-hidden />
       </button>
@@ -232,7 +222,7 @@ function TouchControls({ inputRef, dashReady }: { inputRef: RefObject<SiegeInput
         onPointerCancel={() => {
           inputRef.current.attack = false;
         }}
-        className={`${button} absolute bottom-14 right-5 h-20 w-20 border-champagne/80 bg-[#7e1f22]/75`}
+        className={`${button} absolute bottom-14 right-5 h-20 w-20 border-champagne/80 bg-burnt/60`}
       >
         <Sword size={30} aria-hidden />
       </button>

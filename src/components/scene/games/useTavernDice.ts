@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 export type Pair = [number, number];
-export type Side = "player" | "keeper";
+type Side = "player" | "keeper";
 
 export interface Throw {
   /** Changes with every throw, so the dice know when to tumble. */
@@ -44,7 +44,7 @@ function throwDice(duel: Duel, side: Side): Duel {
     ...duel,
     phase: side,
     thrown: { id: (duel.thrown?.id ?? 0) + 1, side, faces: [rollDie(), rollDie()] },
-    message: side === "player" ? "Your dice tumble…" : "The Innkeeper throws…",
+    message: side === "player" ? "Rolling…" : "The innkeeper is rolling…",
   };
 }
 
@@ -54,11 +54,11 @@ function scoreRound(duel: Duel, player: Pair, keeper: Pair): Duel {
     player: duel.wins.player + (margin > 0 ? 1 : 0),
     keeper: duel.wins.keeper + (margin < 0 ? 1 : 0),
   };
-  let message = "A tie! Throw again.";
-  if (margin > 0) message = "You take the round.";
-  if (margin < 0) message = "The Innkeeper takes the round.";
-  if (wins.player === WINS_NEEDED) message = "Victory! The ale is on the house.";
-  if (wins.keeper === WINS_NEEDED) message = "The Innkeeper wins and grins. Another go?";
+  let message = "A tie. Roll again.";
+  if (margin > 0) message = "You win the round.";
+  if (margin < 0) message = "The innkeeper wins the round.";
+  if (wins.player === WINS_NEEDED) message = "You win the game.";
+  if (wins.keeper === WINS_NEEDED) message = "The innkeeper wins the game.";
   const winner = margin > 0 ? "player" : margin < 0 ? "keeper" : null;
   return { ...duel, phase: "idle", keeper, wins, winner, message };
 }

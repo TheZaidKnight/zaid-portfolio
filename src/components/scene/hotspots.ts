@@ -56,7 +56,7 @@ export const HOTSPOTS: Hotspot[] = [
   {
     id: "projects",
     title: "Notice Board",
-    subtitle: "Quest Log",
+    subtitle: "Projects",
     color: "#f2b04a",
     position: BOARD,
     rotationY: 0.65,
@@ -68,7 +68,7 @@ export const HOTSPOTS: Hotspot[] = [
   },
   {
     id: "experience",
-    title: "Hall of Deeds",
+    title: "War Banner",
     subtitle: "Experience & Education",
     color: "#ff7a5c",
     position: BANNER,
@@ -80,7 +80,7 @@ export const HOTSPOTS: Hotspot[] = [
   },
   {
     id: "contact",
-    title: "Sending Stone",
+    title: "The Crystal",
     subtitle: "Contact",
     color: "#8f6bff",
     position: STONE,

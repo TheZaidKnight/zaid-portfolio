@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import Skills from "@/components/sections/Skills";
+import Bonus3D from "@/components/sections/Bonus3D";
 import Chat from "@/components/sections/Chat";
 import Contact from "@/components/sections/Contact";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -23,6 +24,7 @@ export default function Home() {
         <Skills />
         <SectionDivider />
         <Chat />
+        <Bonus3D />
         <Contact />
       </main>
       <Footer />

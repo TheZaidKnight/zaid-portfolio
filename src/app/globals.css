@@ -1,6 +1,3 @@
-/* ── Google Fonts must be first ── */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
 /*
@@ -19,8 +16,8 @@
   --color-ivory: #f5ede0;
   --color-sand: #d3c4ad;
 
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
 }
 
 html {
@@ -65,16 +62,6 @@ body {
   box-shadow: 0 0 0 1px rgba(244, 217, 160, 0.2), 0 18px 50px -18px rgba(200, 121, 44, 0.55);
 }
 
-/* A slow ember glow that marks the Sanctum button until someone points at it. */
-.ember-pulse:not(:hover) { animation: ember-pulse 3.6s ease-in-out infinite; }
-@keyframes ember-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(219, 143, 66, 0); }
-  50% { box-shadow: 0 0 26px -2px rgba(219, 143, 66, 0.5); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ember-pulse:not(:hover) { animation: none; }
-}
-
 /* ── The living picture of the Sanctum on the landing page ── */
 .preview-drift { animation: preview-drift 26s ease-in-out infinite alternate; }
 @keyframes preview-drift {
@@ -113,7 +100,7 @@ body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-burnt); }
-.grimoire-scroll::-webkit-scrollbar-track { background: transparent; }
+.panel-scroll::-webkit-scrollbar-track { background: transparent; }
 
 /* ── Waiting dots in the chat ── */
 @keyframes typing-dot {
