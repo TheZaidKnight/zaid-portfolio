@@ -2,65 +2,73 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
+  /** When it was built. Hidden when unset. */
+  period?: string;
   description: string;
   bullets: string[];
   tags: string[];
   tagColors: ("cyan" | "violet" | "default")[];
-  githubUrl: string;
+  /** Public repository. Leave unset for closed-source projects. */
+  repoUrl?: string;
+  /** The project's public website. */
   liveUrl?: string;
+  /** Screenshot under public/, such as /projects/docintel.png. A styled cover shows until the file exists. */
+  image?: string;
   accentColor: "cyan" | "violet";
 }
 
 export const projects: Project[] = [
   {
-    id: "project-alpha",
-    title: "Project Alpha",
-    tagline: "AI-Powered Web Platform",
+    id: "docintel",
+    title: "DocIntel",
+    tagline: "Agentic AI Legal Contract Platform",
+    period: "May 2026 – June 2026",
     description:
-      "A full-stack SaaS platform integrating a RAG-based AI assistant with a modern MERN stack backend and React frontend.",
+      "An agentic AI platform that benchmarks contract clauses and detects risk in legal contracts.",
     bullets: [
-      "Built REST API with Node.js / Express, secured via JWT auth",
-      "Implemented RAG pipeline with LangChain + Pinecone vector DB",
-      "Designed responsive UI with React, TailwindCSS, and Framer Motion",
-      "Automated E2E tests with Cypress, CI/CD via GitHub Actions",
+      "Architected a production-grade Agentic AI platform orchestrating specialized autonomous worker agents",
+      "Engineered an advanced RAG pipeline pairing OpenAI embeddings with a Qdrant vector database to benchmark contract clauses",
+      "Deployed custom asynchronous FastAPI endpoints inside Docker, achieving >90% risk detection accuracy",
     ],
-    tags: ["React", "Node.js", "MongoDB", "LangChain", "Pinecone", "Cypress"],
-    tagColors: ["cyan", "cyan", "default", "violet", "violet", "default"],
-    githubUrl: "https://github.com/TheZaidKnight",
+    tags: ["LangGraph", "Python", "FastAPI", "React", "Qdrant", "Docker"],
+    tagColors: ["violet", "default", "cyan", "cyan", "violet", "default"],
+    repoUrl: "https://github.com/TheZaidKnight/DocIntel.git",
+    image: "/projects/docintel.png",
     accentColor: "cyan",
   },
   {
-    id: "project-beta",
-    title: "Project Beta",
-    tagline: "Real-Time Collaboration Tool",
+    id: "dentalos",
+    title: "DentalOS",
+    tagline: "Multi-Tenant Operations Platform",
+    period: "July 2026",
     description:
-      "A WebSocket-powered collaborative workspace with intelligent auto-suggestions powered by an embedded NLP microservice.",
+      "A multi-tenant operations platform with responsive views, RESTful microservices, and a normalized PostgreSQL data model.",
     bullets: [
-      "Real-time sync via Socket.IO with conflict-resolution strategies",
-      "NLP suggestion engine using OpenAI API + custom fine-tuning",
-      "Role-based access control with granular permission management",
-      "100% unit test coverage via Jest & React Testing Library",
+      "Engineered dynamic responsive views and secure token-based authentication",
+      "Developed RESTful backend microservices in Node.js, establishing automated data synchronization and external notification hooks",
+      "Designed and optimized normalized relational schemas in PostgreSQL, ensuring high database throughput and consistency",
     ],
-    tags: ["Next.js", "Socket.IO", "PostgreSQL", "OpenAI", "TypeScript", "Jest"],
-    tagColors: ["cyan", "default", "default", "violet", "cyan", "default"],
-    githubUrl: "https://github.com/TheZaidKnight",
+    tags: ["Node.js", "Express", "PostgreSQL", "Supabase", "REST APIs"],
+    tagColors: ["cyan", "cyan", "default", "violet", "default"],
+    liveUrl: "https://thedentalos.com/",
+    image: "/projects/dentalos.png",
     accentColor: "violet",
   },
   {
-    id: "project-gamma",
-    title: "Project Gamma",
-    tagline: "Intelligent QA Automation Suite",
+    id: "nexus-crm",
+    title: "Nexus CRM",
+    tagline: "AI-Powered CRM Dashboard",
     description:
-      "An end-to-end quality assurance framework combining AI-driven test generation with Playwright-based browser automation.",
+      "A multi-tenant customer relationship management dashboard with AI-powered revenue forecasting and customer sentiment analysis.",
     bullets: [
-      "AI test-case generator using GPT-4 to produce Playwright scripts",
-      "Custom reporter dashboard aggregating test results in real time",
-      "Integrated with Jira & GitHub PRs for automated defect logging",
-      "Reduced manual QA effort by ~60% across a 50k LOC codebase",
+      "Built multi-tenant workspaces with role-based access control, Supabase Row Level Security, and database-backed audit logs",
+      "Developed a Python/Flask AI microservice for TensorFlow revenue forecasting and NLP sentiment analysis, proxied through authenticated Next.js API routes",
+      "Covered the app with Jest unit tests and Playwright E2E tests, with GitHub Actions running lint, unit tests, and production builds",
     ],
-    tags: ["Python", "Playwright", "FastAPI", "GPT-4", "Docker", "GitHub Actions"],
-    tagColors: ["default", "cyan", "default", "violet", "default", "default"],
-    githubUrl: "https://github.com/TheZaidKnight",
+    tags: ["Next.js", "Supabase", "TensorFlow", "TypeScript", "Flask", "Playwright"],
+    tagColors: ["cyan", "violet", "violet", "cyan", "default", "default"],
+    repoUrl: "https://github.com/TheZaidKnight/crm-ai-dashboard.git",
+    image: "/projects/nexus-crm.png",
     accentColor: "cyan",
   },
 ];

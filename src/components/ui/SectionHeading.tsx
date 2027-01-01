@@ -61,7 +61,10 @@ export default function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-5 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed"
+          className={clsx(
+            "mt-5 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed",
+            center && "mx-auto"
+          )}
         >
           {subtitle}
         </motion.p>

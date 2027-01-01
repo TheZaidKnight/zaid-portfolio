@@ -1,8 +1,9 @@
 "use client";
-import { useState, useRef, useEffect, FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, Sparkles, RefreshCw } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { profile } from "@/data/profile";
 
 interface Message {
   id: string;
@@ -11,13 +12,15 @@ interface Message {
   timestamp: Date;
 }
 
+const messageId = (sender: string) => `${sender}-${Date.now()}`;
+
 function makeWelcomeMessage(): Message[] {
   return [
     {
       id: "welcome",
       role: "assistant",
       content:
-        "Hi! 👋 I'm Zaid's AI portfolio assistant. I can answer questions about his skills, projects, experience, and more. The RAG backend will be connected soon — for now, feel free to send a message and I'll do my best to help!",
+        "Hi! 👋 I'm Zaid's AI portfolio assistant. Ask me about his skills, projects, experience or availability. My answers come straight from this portfolio.",
       timestamp: new Date(),
     },
   ];
@@ -26,26 +29,64 @@ function makeWelcomeMessage(): Message[] {
 const SUGGESTED_QUESTIONS = [
   "What tech stack does Zaid specialize in?",
   "Tell me about his AI/NLP experience",
+  "What did he build for DocIntel?",
   "What's his approach to quality assurance?",
-  "Is Zaid available for freelance?",
+  "How can I contact him about a role?",
 ];
 
-const STUB_RESPONSES: Record<string, string> = {
-  default:
-    "Great question! The full RAG-powered backend is coming soon. Once connected, I'll be able to answer questions about Zaid's projects, experience, and skills in real-time detail. Stay tuned! 🚀",
-  tech: "Zaid specializes in the MERN stack (MongoDB, Express, React, Node.js) paired with TypeScript and Next.js on the frontend. He also has deep experience with AI integration — LangChain, OpenAI APIs, RAG pipelines, and vector databases like Pinecone.",
-  ai: "Zaid has worked extensively with LLM-based architectures — building RAG systems, fine-tuning pipelines, and NLP microservices using Python, FastAPI, LangChain, and the OpenAI API. He bridges the gap between ML research and production deployment.",
-  qa: "Quality is a first-class concern for Zaid. He uses Cypress for E2E testing, Jest + React Testing Library for units, and Playwright for browser automation. He's also built AI-driven test generation tools to accelerate QA.",
-  hire: "Zaid is currently open to opportunities! You can reach him at zaidmasood144@gmail.com or connect on LinkedIn. He's especially interested in roles combining full-stack engineering with AI integration.",
-};
+/** Matches the server's limit on a single question. */
+const MAX_QUESTION = 500;
+const CONNECTION_ERROR = `I couldn't reach the server. Please try again, or email ${
+  profile.name
+} using the links below.`;
 
-function getStubResponse(message: string): string {
-  const lower = message.toLowerCase();
-  if (lower.includes("tech") || lower.includes("stack") || lower.includes("mern")) return STUB_RESPONSES.tech;
-  if (lower.includes("ai") || lower.includes("nlp") || lower.includes("llm") || lower.includes("langchain")) return STUB_RESPONSES.ai;
-  if (lower.includes("qa") || lower.includes("test") || lower.includes("quality")) return STUB_RESPONSES.qa;
-  if (lower.includes("hire") || lower.includes("available") || lower.includes("freelance") || lower.includes("contact")) return STUB_RESPONSES.hire;
-  return STUB_RESPONSES.default;
+/** Asks the chat API and reports the answer as it grows. */
+async function streamReply(
+  history: Pick<Message, "role" | "content">[],
+  signal: AbortSignal,
+  onText: (text: string) => void
+) {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: history }),
+    signal,
+  });
+  if (!response.ok || !response.body) {
+    const { error } = await response.json().catch(() => ({ error: null }));
+    onText(error ?? CONNECTION_ERROR);
+    return;
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    text += decoder.decode(value, { stream: true });
+    onText(text);
+  }
+}
+
+/** Renders the little formatting answers use: bold text, links and email addresses. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]*[^\s).,;:!?]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g);
+  return parts.map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    const isEmail = !part.startsWith("http");
+    return (
+      <a
+        key={i}
+        href={isEmail ? `mailto:${part}` : part}
+        target={isEmail ? undefined : "_blank"}
+        rel="noopener noreferrer"
+        className="break-words text-[var(--cyan)] underline underline-offset-2"
+      >
+        {part}
+      </a>
+    );
+  });
 }
 
 function TypingIndicator() {
@@ -62,43 +103,54 @@ function TypingIndicator() {
   );
 }
 
+// Form-filler extensions stamp attributes such as fdprocessedid on fields before React loads,
+// so the server-rendered buttons and inputs here (and in Navbar) set suppressHydrationWarning.
 export default function Chat() {
   const [messages, setMessages] = useState<Message[]>(makeWelcomeMessage);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const request = useRef<AbortController | null>(null);
 
+  useEffect(() => () => request.current?.abort(), []);
+
+  // Follow the conversation inside its own box, without moving the page.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [messages, isTyping]);
 
   const sendMessage = async (content: string) => {
     if (!content.trim() || isTyping) return;
 
     const userMsg: Message = {
-      id: `user-${Date.now()}`,
+      id: messageId("user"),
       role: "user",
       content: content.trim(),
       timestamp: new Date(),
     };
+    const reply: Message = { id: messageId("bot"), role: "assistant", content: "", timestamp: new Date() };
+    const history = [...messages.filter(({ id }) => id !== "welcome"), userMsg].map(
+      ({ role, content }) => ({ role, content })
+    );
 
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setIsTyping(true);
 
-    // Simulate network delay
-    await new Promise((r) => setTimeout(r, 1200 + Math.random() * 600));
-
-    const botMsg: Message = {
-      id: `bot-${Date.now()}`,
-      role: "assistant",
-      content: getStubResponse(content),
-      timestamp: new Date(),
+    const controller = new AbortController();
+    request.current = controller;
+    const showReply = (text: string) => {
+      if (controller.signal.aborted) return;
+      setMessages((prev) => [...prev.filter(({ id }) => id !== reply.id), { ...reply, content: text }]);
     };
-
-    setIsTyping(false);
-    setMessages((prev) => [...prev, botMsg]);
+    try {
+      await streamReply(history, controller.signal, showReply);
+    } catch {
+      showReply(CONNECTION_ERROR);
+    } finally {
+      if (request.current === controller) setIsTyping(false);
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -107,10 +159,15 @@ export default function Chat() {
   };
 
   const handleReset = () => {
+    request.current?.abort();
+    request.current = null;
     setMessages(makeWelcomeMessage());
     setIsTyping(false);
     inputRef.current?.focus();
   };
+
+  // Dots show until the first words arrive.
+  const waiting = isTyping && messages.at(-1)?.role === "user";
 
   return (
     <section id="chat" className="relative py-28">
@@ -129,7 +186,7 @@ export default function Chat() {
         <SectionHeading
           label="AI Assistant"
           title="Chat with My Portfolio"
-          subtitle="Ask anything about my skills, projects, or availability. Powered by a RAG pipeline — backend coming soon."
+          subtitle="Ask anything about my skills, projects, or availability. Answers are generated from the data on this site."
           center
         />
 
@@ -151,7 +208,7 @@ export default function Chat() {
                 <p className="text-sm font-semibold text-[var(--text-primary)]">Portfolio AI</p>
                 <div className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <p className="font-mono text-[10px] text-[var(--text-muted)]">RAG Backend — Coming Soon</p>
+                  <p className="font-mono text-[10px] text-[var(--text-muted)]">RAG over this portfolio · Gemini</p>
                 </div>
               </div>
             </div>
@@ -161,8 +218,10 @@ export default function Chat() {
                 AI READY
               </span>
               <button
+                suppressHydrationWarning
                 onClick={handleReset}
                 title="Reset conversation"
+                aria-label="Reset conversation"
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-active)] transition-all duration-200"
               >
                 <RefreshCw size={14} />
@@ -171,7 +230,12 @@ export default function Chat() {
           </div>
 
           {/* Messages */}
-          <div className="flex h-[420px] flex-col gap-4 overflow-y-auto p-6 scrollbar-thin">
+          <div
+            ref={listRef}
+            role="log"
+            aria-busy={isTyping}
+            className="flex h-[420px] flex-col gap-4 overflow-y-auto p-6 scrollbar-thin [scrollbar-color:var(--text-muted)_transparent]"
+          >
             <AnimatePresence initial={false}>
               {messages.map((msg) => (
                 <motion.div
@@ -200,7 +264,9 @@ export default function Chat() {
                         : "rounded-br-sm bg-gradient-to-br from-[var(--cyan)]/20 to-[var(--violet)]/20 border border-[var(--cyan)]/25 text-[var(--text-primary)]"
                     }`}
                   >
-                    {msg.content}
+                    <div className="whitespace-pre-line">
+                      <RichText text={msg.content} />
+                    </div>
                     <p
                       suppressHydrationWarning
                       className={`mt-1.5 font-mono text-[10px] ${
@@ -216,7 +282,7 @@ export default function Chat() {
 
             {/* Typing indicator */}
             <AnimatePresence>
-              {isTyping && (
+              {waiting && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -232,7 +298,6 @@ export default function Chat() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Suggested Questions */}
@@ -244,6 +309,7 @@ export default function Chat() {
               <div className="flex flex-wrap gap-2">
                 {SUGGESTED_QUESTIONS.map((q) => (
                   <button
+                    suppressHydrationWarning
                     key={q}
                     onClick={() => sendMessage(q)}
                     className="rounded-full border border-[var(--border)] bg-white/3 px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-active)] hover:text-[var(--cyan)] transition-all duration-200"
@@ -262,16 +328,21 @@ export default function Chat() {
           >
             <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 focus-within:border-[var(--border-active)] focus-within:shadow-[0_0_20px_var(--cyan-dim)] transition-all duration-300">
               <input
+                suppressHydrationWarning
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                maxLength={MAX_QUESTION}
+                aria-label="Your question"
                 placeholder="Ask about skills, projects, availability…"
                 disabled={isTyping}
                 className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none disabled:opacity-50"
               />
               <button
+                suppressHydrationWarning
                 type="submit"
+                aria-label="Send"
                 disabled={!input.trim() || isTyping}
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-200 ${
                   input.trim() && !isTyping
@@ -283,7 +354,7 @@ export default function Chat() {
               </button>
             </div>
             <p className="mt-2 text-center font-mono text-[10px] text-[var(--text-muted)]">
-              Full RAG backend integration coming soon · Responses are currently stubbed
+              AI answers can contain mistakes. Please check important details with Zaid.
             </p>
           </form>
         </motion.div>

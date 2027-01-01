@@ -1,9 +1,10 @@
 "use client";
 import { motion } from "framer-motion";
-import { ExternalLink, ChevronRight, ImageIcon } from "lucide-react";
+import { ExternalLink, ChevronRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Badge from "@/components/ui/Badge";
 import GlowButton from "@/components/ui/GlowButton";
+import ProjectImage from "@/components/ui/ProjectImage";
 import { projects } from "@/data/projects";
 
 function GithubIcon({ size = 14 }: { size?: number }) {
@@ -51,43 +52,20 @@ export default function Projects() {
                   : "hover:border-violet-500/30 hover:shadow-[0_8px_60px_rgba(124,58,237,0.08)]"
               }`}
             >
-              {/* Screenshot Placeholder */}
+              {/* Screenshot */}
               <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-[var(--surface-2)] to-[var(--surface)] border-b border-[var(--border)]">
-                {/* Decorative grid */}
-                <div
-                  className="absolute inset-0 opacity-[0.04]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(var(--text-primary) 1px, transparent 1px), linear-gradient(90deg, var(--text-primary) 1px, transparent 1px)",
-                    backgroundSize: "30px 30px",
-                  }}
-                />
-                {/* Placeholder content */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                  <div
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl border ${
-                      project.accentColor === "cyan"
-                        ? "border-[var(--cyan)]/30 bg-[var(--cyan)]/10 text-[var(--cyan)]"
-                        : "border-violet-500/30 bg-violet-500/10 text-violet-400"
-                    }`}
-                  >
-                    <ImageIcon size={24} />
-                  </div>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    [SCREENSHOT PLACEHOLDER]
-                  </span>
-                </div>
+                <ProjectImage project={project} theme="modern" sizes="(min-width: 1024px) 33vw, 100vw" />
 
                 {/* Accent corner glow */}
                 <div
-                  className={`absolute -top-10 -right-10 h-32 w-32 rounded-full opacity-30 transition-opacity duration-300 group-hover:opacity-50 ${
+                  className={`pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full opacity-30 transition-opacity duration-300 group-hover:opacity-50 ${
                     project.accentColor === "cyan" ? "bg-[var(--cyan)]" : "bg-violet-500"
                   }`}
                   style={{ filter: "blur(40px)" }}
                 />
 
                 {/* Number badge */}
-                <div className="absolute top-4 left-4 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-sm font-mono text-xs text-[var(--text-muted)]">
+                <div className="absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-sm font-mono text-xs text-[var(--text-primary)]">
                   {String(i + 1).padStart(2, "0")}
                 </div>
               </div>
@@ -107,6 +85,9 @@ export default function Projects() {
                 <h3 className="text-xl font-bold text-[var(--text-primary)] leading-tight">
                   {project.title}
                 </h3>
+                {project.period && (
+                  <p className="-mt-2 font-mono text-xs text-[var(--text-secondary)]">{project.period}</p>
+                )}
 
                 {/* Description */}
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -139,18 +120,20 @@ export default function Projects() {
 
                 {/* Actions */}
                 <div className="flex items-center gap-3 pt-2">
-                  <GlowButton
-                    href={project.githubUrl}
-                    variant="primary"
-                    size="sm"
-                  >
-                    <GithubIcon size={14} />
-                    GitHub
-                  </GlowButton>
+                  {project.repoUrl && (
+                    <GlowButton href={project.repoUrl} variant="primary" size="sm">
+                      <GithubIcon size={14} />
+                      GitHub
+                    </GlowButton>
+                  )}
                   {project.liveUrl && (
-                    <GlowButton href={project.liveUrl} variant="secondary" size="sm">
+                    <GlowButton
+                      href={project.liveUrl}
+                      variant={project.repoUrl ? "secondary" : "primary"}
+                      size="sm"
+                    >
                       <ExternalLink size={14} />
-                      Live Demo
+                      Visit Website
                     </GlowButton>
                   )}
                 </div>

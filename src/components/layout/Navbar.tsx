@@ -109,6 +109,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
+            suppressHydrationWarning
             onClick={() => setMobileOpen((v) => !v)}
             className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-active)] transition-all duration-200"
             aria-label="Toggle mobile menu"
